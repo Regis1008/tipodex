@@ -213,6 +213,79 @@ table.chart tr.hl td,table.chart td.hl{outline:1px solid var(--accent)}
 footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
 .loading{padding:40px 0;text-align:center;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.sheet .card{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+
+/* ficha Pokédex a pantalla completa */
+.dex{position:fixed;inset:0;z-index:55;background:var(--bg);display:flex;flex-direction:column}
+body.dexon{overflow:hidden}
+.dexh{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--tc) 88%,#000);color:#fff;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px,env(safe-area-inset-right,0px)) 8px max(6px,env(safe-area-inset-left,0px))}
+.dexh button{border:0;background:none;color:#fff;padding:8px;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+#dextitle{font:600 19px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.dtabs{display:flex;overflow-x:auto;scrollbar-width:none;background:var(--tc);box-shadow:0 2px 6px rgba(0,0,0,.15);position:relative;z-index:1}
+.dtabs::-webkit-scrollbar{display:none}
+.dtabs button{flex:1 0 auto;border:0;background:none;color:rgba(255,255,255,.78);font:600 13.5px var(--body);text-transform:uppercase;letter-spacing:.04em;padding:13px 16px 11px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.dtabs button[aria-selected="true"]{color:#fff;border-bottom-color:#fff}
+.dpanes{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.dpanes::-webkit-scrollbar{display:none}
+.dpane{flex:0 0 100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior-y:contain}
+.dpane .loading{padding:40px 0}
+.pad{padding:24px 0}
+.dtop{display:grid;grid-template-columns:1fr minmax(120px,44%);gap:8px;align-items:center;padding-top:14px}
+.dnum{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.dname{font:800 26px/1.15 var(--display);margin:2px 0 6px}
+.dtop .pills{display:flex;gap:5px;flex-wrap:wrap}
+.dgen{color:var(--muted);margin-top:8px;font-size:14.5px}
+.dhw{display:flex;gap:18px;margin-top:10px;font-size:15px;font-weight:600}
+.dhw span{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.dart{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 22%,transparent) 0 58%,transparent 60%)}
+.dart img{width:100%;height:100%;object-fit:contain}
+.dart img.px{image-rendering:pixelated}
+table.stt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px;background:var(--surface);border-radius:8px;overflow:hidden;font-variant-numeric:tabular-nums}
+.stt th{font:700 10.5px/1 var(--body);letter-spacing:.02em;padding:8px 0 6px;color:#fff;background:var(--bc,#555);text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.stt td{text-align:center;font-size:16px;font-weight:600;padding:8px 0 10px;position:relative}
+.stt td i{position:absolute;left:15%;right:15%;bottom:4px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--bc) var(--w),var(--surface2) var(--w))}
+.flav{background:var(--surface);border-radius:8px;padding:12px 14px;margin:12px 0 0;font-size:15px;line-height:1.5}
+.flav small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.dsec{margin-top:18px}
+.dsec h3{font:700 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid color-mix(in srgb,var(--tc) 60%,transparent)}
+.abl{background:var(--surface);border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.abl b{display:block;font-size:15px}
+.abl em{font-style:normal;color:var(--muted);font-weight:500;font-size:13px}
+.abl span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.kvt{display:grid;gap:1px;background:var(--line);border-radius:8px;overflow:hidden}
+.kvt>div{display:grid;grid-template-columns:42% 1fr;gap:10px;background:var(--surface);padding:9px 12px;font-size:14.5px;align-items:center}
+.kvt>div>span:first-child{color:var(--muted);font-size:13px}
+.egs{display:flex;gap:5px;flex-wrap:wrap}
+.dsec .gbar{margin-top:8px}
+.gsel{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.gsel select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--fg)}
+.dloc{background:var(--surface);border-radius:8px;padding:9px 12px;margin-bottom:6px;font-size:14px}
+.dloc b{display:block;font-size:13px;color:color-mix(in srgb,var(--tc) 70%,#000);margin-bottom:2px}
+.evos{display:grid;gap:4px;padding-top:14px}
+.evo{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;border:0;width:100%;text-align:left;cursor:pointer;border-radius:12px;padding:8px 10px;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 30%,var(--surface)) 0%,var(--surface) 70%)}
+.evo .spr{width:72px;height:72px;grid-row:auto}.evo .spr img{width:88px;height:88px;margin:-8px}
+.evo .nm{font:700 17px/1.2 var(--display)}.evo .num{color:var(--muted);font-size:12px}
+.evo .pills{display:flex;gap:4px;margin:4px 0 6px}
+.evm{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--fg);font-weight:600;font-size:14px;padding:6px 8px;text-align:center}
+.evm svg{flex:none;color:var(--muted)}
+.vgn{color:var(--muted);font-size:12.5px;margin:12px 0 6px}
+.mtab{background:var(--surface);border-radius:8px;overflow:hidden}
+.mrow{display:grid;grid-template-columns:44px minmax(0,1fr) 66px 22px 32px 34px;gap:6px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:9px 8px;font-size:14.5px;cursor:pointer;font-variant-numeric:tabular-nums}
+.mrow.mh{border-top:0;cursor:default;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;padding:8px;background:var(--surface2)}
+.mrow .ml{color:var(--muted);font-size:13px;white-space:nowrap}
+.mrow .mn{font-weight:600}
+.mrow .mp,.mrow .ma{text-align:right}
+.mrow .md{grid-column:1 / -1;color:var(--muted);font-size:13.5px;padding:2px 0 0}
+.mrow .md small{font-size:12px}
+.pill.sm{font-size:10.5px;padding:1px 0;justify-content:center;width:100%}
+.ci{width:22px;height:22px;display:block}
+.par{border-top:1px dashed var(--line);padding:0 8px 8px}
+.parbtn{border:0;background:none;color:color-mix(in srgb,var(--tc) 75%,#000);font-weight:600;font-size:13.5px;padding:8px 0 2px;cursor:pointer}
+.parl{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:4px;padding-top:6px}
+.pmon{border:0;background:var(--bg);border-radius:8px;padding:4px;display:grid;justify-items:center;font-size:12px;cursor:pointer}
+.pmon .spr{width:56px;height:56px;grid-row:auto}.pmon .spr img{width:68px;height:68px;margin:-6px}
+@media (min-width:600px){.mrow{grid-template-columns:56px minmax(0,1fr) 84px 24px 44px 44px;padding-inline:12px}}
 </style>
 </head>
 <body>
@@ -340,6 +413,11 @@ footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
 </div></nav>
 
 <div class="modal" id="modal" hidden><div class="box" id="modalbox" role="dialog" aria-modal="true"></div></div>
+<div class="dex" id="dex" hidden role="dialog" aria-modal="true" aria-labelledby="dextitle">
+  <header class="dexh"><button type="button" id="dexback" aria-label="Volver"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div id="dextitle"></div></header>
+  <div class="dtabs" id="dtabs" role="tablist"></div>
+  <div class="dpanes" id="dpanes"></div>
+</div>
 <div class="sheet" id="sheet" hidden><div class="card" id="sheetcard" role="dialog" aria-modal="true"></div></div>
 
 <script>
@@ -442,23 +520,113 @@ function bindP(){
   $('#p-dir').addEventListener('click',()=>{PS.d*=-1;up()});
   $('#p-list').addEventListener('click',e=>{const b=e.target.closest('.mon');if(b)openMon(+b.dataset.id)});
 }
-function openMon(id){
-  const p=D.pokemon.find(x=>x.id===id);
-  const c=$('#sheetcard');
-  c.innerHTML='<div class="top"><div class="spr">'+imgTag(p.id)+'</div><div><div class="num" style="color:var(--muted);font-size:13px">#'+String(p.n).padStart(4,'0')+'</div>'+
-    '<div style="font:800 22px/1.15 var(--display)">'+esc(p.name)+'</div><div class="pills" style="display:flex;gap:5px;margin-top:6px">'+p.t.map(pill).join('')+'</div></div>'+
-    '<button class="close" type="button" aria-label="Cerrar">×</button></div>'+
-    '<div class="kv"><div><span>Altura</span> '+(p.h/10).toLocaleString('es')+' m</div><div><span>Peso</span> '+(p.w/10).toLocaleString('es')+' kg</div></div>'+
-    (sp=>sp?'<div class="section" style="padding:0"><h2>Crianza</h2><div class="kv" style="align-items:center"><div><span>Grupo huevo</span> '+sp.eg.map(eggPill).join(' ')+'</div><div><span>Eclosión</span> '+sp.hc+' ciclos (≈'+(sp.hc*257).toLocaleString('es')+' pasos)</div></div><div style="font-size:14px">'+genderTxt(sp.gr)+genderBar(sp.gr)+'</div></div>':'')(D.species[p.n])+
-    '<div class="section" style="padding:0"><h2>Habilidades</h2><div class="abil">'+p.ab.map(([n,h])=>'<span class="'+(h?'h':'')+'">'+esc(n)+(h?' · oculta':'')+'</span>').join('')+'</div></div>'+
-    '<div class="section" style="padding:0"><h2>Estadísticas base</h2><div class="bars">'+p.s.map((v,i)=>'<div class="bar"><span class="lab">'+STATL[i]+'</span><span class="v">'+v+'</span><span class="t"><i style="width:'+Math.min(100,v/255*100)+'%;--bc:'+STATC[i]+'"></i></span></div>').join('')+
-    '<div class="bar"><span class="lab">Total</span><span class="v">'+p.tot+'</span><span></span></div></div></div>'+
-    '<div class="section" style="padding:0"><h2>Debilidades y resistencias</h2>'+(g=>'<div class="tcols"><div class="tcol"><div class="thead">¡Súper eficaz!</div>'+bars(g.w)+'<div class="thead">Daño normal</div>'+bars(g.n)+'</div><div class="tcol"><div class="thead">Resistente a</div>'+bars(g.r)+'<div class="thead">Inmune a</div>'+bars(g.i)+'</div></div>')(defBuckets(p.t))+'</div>';
-  $('#sheet').hidden=false;c.scrollTop=0;c.querySelector('.close').focus();
+/* ---------- FICHA POKÉDEX (pantalla completa) ---------- */
+const ART=id=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+id+'.png';
+const DEXT=['Descripción','Evoluciones','Aprende','MT/DT/MO','Mov. huevo'];
+const STATH=['PS','ATQ','DEF','A.ESP','D.ESP','VEL'];
+let MV=null,PK=null,dexId=0,dexTab=0,dexOpen=false,dexReq=0;
+const CATN={1:'Estado',2:'Físico',3:'Especial'};
+function catIco(c){
+  if(c===2)return '<svg class="ci" viewBox="0 0 20 20" role="img" aria-label="Físico"><title>Físico</title><rect width="20" height="20" rx="4" fill="#d9562a"/><path d="M10 2.5l1.7 4.3 4.6-.9-2.6 3.8 3.4 3.1-4.6.4-.5 4.6-2-4.2-4 2.3 1-4.5L3 9.9l4.5-1.3L6.9 4z" fill="#ffd166"/></svg>';
+  if(c===3)return '<svg class="ci" viewBox="0 0 20 20" role="img" aria-label="Especial"><title>Especial</title><rect width="20" height="20" rx="4" fill="#3f6fd8"/><circle cx="10" cy="10" r="6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="10" cy="10" r="2.6" fill="#fff"/></svg>';
+  return '<svg class="ci" viewBox="0 0 20 20" role="img" aria-label="Estado"><title>Estado</title><rect width="20" height="20" rx="4" fill="#8a8f99"/><circle cx="10" cy="10" r="6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M10 4a3 3 0 0 0 0 6a3 3 0 0 1 0 6" fill="none" stroke="#fff" stroke-width="1.8"/></svg>';
 }
+function mvPill(tid){const t=TY[tid];return '<span class="pill sm" style="--tc:'+TC[t.key]+'">'+esc(t.name)+'</span>'}
+function mrow(lab,mid){const m=MV[mid];if(!m)return '';
+  return '<button type="button" class="mrow" data-m="'+mid+'"><span class="ml">'+esc(lab)+'</span><span class="mn">'+esc(m.name)+'</span>'+mvPill(m.t)+catIco(m.c)+
+    '<span class="mp">'+(m.p||'—')+'</span><span class="ma">'+(m.a?m.a:'—')+'</span><span class="md" hidden>'+esc(m.d||'')+'<br><small>PP '+m.pp+(m.pr?' · Prioridad '+(m.pr>0?'+':'')+m.pr:'')+'</small></span></button>'}
+function mhead(first){return '<div class="mrow mh"><span class="ml">'+first+'</span><span class="mn">Movimiento</span><span>Tipo</span><span>Cat.</span><span class="mp">Pot.</span><span class="ma">Prec.</span></div>'}
+function sec(t,body){return '<section class="dsec"><h3>'+t+'</h3>'+body+'</section>'}
+function monCard(id){const p=PK[id];if(!p)return '';
+  return '<button type="button" class="evo" data-id="'+id+'" style="--tc:'+TC[TY[p.t[0]].key]+'"><span class="spr">'+imgTag(id)+'</span><div><div class="head"><span class="num">#'+String(p.n).padStart(4,'0')+'</span> <span class="nm">'+esc(p.name)+'</span></div><div class="pills">'+p.t.map(pill).join('')+'</div>'+
+  '<div class="stats">'+p.s.concat([p.tot]).map((v,i)=>'<div><b>'+(i<6?STAT[i]:'TOT')+'</b>'+v+'</div>').join('')+'</div></div></button>'}
+
+function renderDesc(p,o){
+  const sp=D.species[p.n];
+  let h='<div class="dtop"><div class="dinfo"><div class="dnum">#'+String(p.n).padStart(4,'0')+'</div><div class="dname">'+esc(p.name)+'</div><div class="pills">'+p.t.map(pill).join('')+'</div>'+
+    (o&&o.g?'<div class="dgen">'+esc(o.g)+'</div>':'')+
+    '<div class="dhw"><div><span>Altura</span>'+(p.h/10).toLocaleString('es')+' m</div><div><span>Peso</span>'+(p.w/10).toLocaleString('es')+' kg</div></div></div>'+
+    '<div class="dart"><img alt="'+esc(p.name)+'" src="'+ART(p.id)+'" onerror="this.onerror=null;this.src=\''+SPR(p.id)+'\';this.classList.add(\'px\')"></div></div>';
+  h+='<table class="stt"><thead><tr>'+STATH.map((s,i)=>'<th style="--bc:'+STATC[i]+'">'+s+'</th>').join('')+'<th>TOTAL</th></tr></thead><tbody><tr>'+p.s.map((v,i)=>'<td>'+v+'<i style="--w:'+Math.min(100,v/200*100)+'%;--bc:'+STATC[i]+'"></i></td>').join('')+'<td><b>'+p.tot+'</b></td></tr></tbody></table>';
+  if(o&&o.f)h+='<p class="flav">'+esc(o.f)+(o.fv?'<small>Pokémon '+esc(o.fv)+'</small>':'')+'</p>';
+  const ab=o?o.ab:p.ab.map(([n,hd])=>[n,hd,'']);
+  h+=sec('Habilidades',ab.map(([n,hd,d])=>'<div class="abl"><b>'+esc(n)+(hd?' <em>(oculta)</em>':'')+'</b>'+(d?'<span>'+esc(d)+'</span>':'')+'</div>').join(''));
+  h+=sec('Debilidades y resistencias',(g=>'<div class="tcols"><div class="tcol"><div class="thead">¡Súper eficaz!</div>'+bars(g.w)+'<div class="thead">Daño normal</div>'+bars(g.n)+'</div><div class="tcol"><div class="thead">Resistente a</div>'+bars(g.r)+'<div class="thead">Inmune a</div>'+bars(g.i)+'</div></div>')(defBuckets(p.t)));
+  if(o){const evs=o.ev.map((v,i)=>v?v+' '+STATL[i]:'').filter(Boolean).join(', ')||'Ninguno';
+    h+=sec('Formación','<div class="kvt"><div><span>Puntos de esfuerzo</span>'+esc(evs)+'</div><div><span>Ratio de captura</span>'+o.cr+'</div><div><span>Amistad base</span>'+(o.hp==null?'—':o.hp)+'</div><div><span>Experiencia base</span>'+(o.bx==null?'—':o.bx)+'</div></div>')}
+  if(sp)h+=sec('Cría','<div class="kvt"><div><span>Grupos huevo</span><span class="egs">'+sp.eg.map(eggPill).join(' ')+'</span></div><div><span>Sexo</span>'+genderTxt(sp.gr)+'</div><div><span>Eclosión</span>'+sp.hc+' ciclos (≈'+(sp.hc*257).toLocaleString('es')+' pasos)</div></div>'+genderBar(sp.gr));
+  if(o){if(!o.loc.length)h+=sec('Ubicaciones en juego','<p class="hint">Sin datos de ubicaciones en estado salvaje.</p>');
+    else{const gens=[...new Set(o.loc.map(l=>l[0]))];
+      h+=sec('Ubicaciones en juego','<label class="gsel">Generación <select id="dgen">'+gens.map(g=>'<option value="'+g+'">'+g+'.ª gen.</option>').join('')+'</select></label><div id="dlocs"></div>')}}
+  return h;
+}
+function renderLocsDex(o){const s=$('#dgen');if(!s)return;const g=+s.value;
+  $('#dlocs').innerHTML=o.loc.filter(l=>l[0]===g).map(l=>'<div class="dloc"><b>'+esc(l[1])+'</b><span>'+l[2].map(esc).join(', ')+'</span></div>').join('')}
+function renderEvo(o){
+  if(!o.evo.length)return '<p class="hint pad">Este Pokémon no evoluciona.</p>';
+  let h='',prev=0;
+  for(const [id,from,how] of o.evo){
+    if(from){h+='<div class="evm"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>'+(from!==prev&&PK[from]?'De '+esc(PK[from].name)+': ':'')+esc(how||'Especial')+'</div>'}
+    h+=monCard(id);prev=id}
+  return '<div class="evos">'+h+'</div>';
+}
+function vgNote(o){return o.vg?'<p class="vgn">Datos de Pokémon '+esc(o.vg)+'</p>':''}
+function renderLearn(o){if(!o.lv||!o.lv.length)return '<p class="hint pad">Sin datos de movimientos.</p>';
+  return vgNote(o)+'<div class="mtab">'+mhead('Nv.')+o.lv.map(([l,m])=>mrow(l==='T'?'Tutor':l===0?'Evo.':l===1?'1':String(l),m)).join('')+'</div>'}
+function renderMT(o){if(!o.mt||!o.mt.length)return vgNote(o)+'<p class="hint pad">No aprende movimientos por MT, DT o MO.</p>';
+  return vgNote(o)+'<div class="mtab">'+mhead('Nº')+o.mt.map(([l,m])=>mrow(l||'MT',m)).join('')+'</div>'}
+function renderEggMv(o){if(!o.eg||!o.eg.length)return vgNote(o)+'<p class="hint pad">No tiene movimientos huevo.</p>';
+  return vgNote(o)+'<div class="mtab">'+mhead('')+o.eg.map(([m,par])=>mrow('',m)+'<div class="par"><button type="button" class="parbtn">» Mostrar los padres compatibles ('+par.length+')</button><div class="parl" hidden>'+
+    (par.length?par.map(id=>PK[id]?'<button type="button" class="pmon" data-id="'+id+'" title="'+esc(PK[id].name)+'"><span class="spr">'+imgTag(id)+'</span><span>'+esc(PK[id].name)+'</span></button>':'').join(''):'<p class="hint">Ningún Pokémon de sus grupos huevo lo aprende por nivel; se consigue con otros métodos (cadena de crianza, picnic o Bolsa de Leftovers según el juego).</p>')+'</div></div>').join('')+'</div>'}
+
+function setTab(i,smooth){dexTab=i;
+  document.querySelectorAll('#dtabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  const ps=$('#dpanes');ps.scrollTo({left:i*ps.clientWidth,behavior:smooth?'smooth':'auto'});
+  const b=$('#dtabs').children[i];if(b)b.scrollIntoView({block:'nearest',inline:'center'})}
+function showDex(id){
+  const p=PK[id];if(!p)return;dexId=id;
+  if(!MV){MV={};D.moves.forEach(m=>MV[m.id]=m)}
+  const dx=$('#dex');dx.style.setProperty('--tc',TC[TY[p.t[0]].key]);
+  $('#dextitle').textContent='Pokédex: '+p.name;
+  const panes=$('#dpanes').children;
+  panes[0].innerHTML='<div class="wrap">'+renderDesc(p,null)+'</div>';
+  for(let i=1;i<5;i++)panes[i].innerHTML='<div class="wrap"><p class="loading">Cargando…</p></div>';
+  for(const pn of panes)pn.scrollTop=0;
+  dx.hidden=false;dexOpen=true;document.body.classList.add('dexon');
+  requestAnimationFrame(()=>setTab(dexTab,false));
+  const req=++dexReq;
+  fetch('dex/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(o=>{if(req!==dexReq)return;
+    panes[0].innerHTML='<div class="wrap">'+renderDesc(p,o)+'</div>';
+    const s=$('#dgen');if(s){s.value=s.options[s.options.length-1].value;s.addEventListener('change',()=>renderLocsDex(o));renderLocsDex(o)}
+    panes[1].innerHTML='<div class="wrap">'+renderEvo(o)+'</div>';
+    panes[2].innerHTML='<div class="wrap">'+renderLearn(o)+'</div>';
+    panes[3].innerHTML='<div class="wrap">'+renderMT(o)+'</div>';
+    panes[4].innerHTML='<div class="wrap">'+renderEggMv(o)+'</div>';
+  }).catch(()=>{if(req!==dexReq)return;for(let i=1;i<5;i++)panes[i].innerHTML='<div class="wrap"><p class="hint pad">No se pudo cargar. Comprueba la conexión (las fichas ya vistas funcionan sin conexión).</p></div>'});
+}
+function hideDex(){if(!dexOpen)return;dexOpen=false;$('#dex').hidden=true;document.body.classList.remove('dexon')}
+function openMon(id){
+  if(!PK){PK={};D.pokemon.forEach(p=>PK[p.id]=p)}
+  history.pushState({dex:id},'');
+  showDex(id);
+}
+function closeDex(){if(history.state&&history.state.dex)history.back();else hideDex()}
+window.addEventListener('popstate',e=>{if(e.state&&e.state.dex){if(!PK){PK={};D.pokemon.forEach(p=>PK[p.id]=p)}showDex(e.state.dex)}else hideDex()});
+if(history.state&&history.state.dex)history.replaceState(null,'');
+$('#dtabs').innerHTML=DEXT.map((t,i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'">'+t+'</button>').join('');
+$('#dpanes').innerHTML=DEXT.map(()=>'<div class="dpane" role="tabpanel"></div>').join('');
+$('#dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab([...b.parentNode.children].indexOf(b),true)});
+{let tm;$('#dpanes').addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const ps=$('#dpanes');const i=Math.round(ps.scrollLeft/ps.clientWidth);if(i!==dexTab){dexTab=i;document.querySelectorAll('#dtabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));$('#dtabs').children[i].scrollIntoView({block:'nearest',inline:'center'})}},80)},{passive:true})}
+window.addEventListener('resize',()=>{if(dexOpen)setTab(dexTab,false)});
+$('#dexback').addEventListener('click',closeDex);
+$('#dex').addEventListener('click',e=>{
+  const mr=e.target.closest('.mrow:not(.mh)');if(mr){const d=mr.querySelector('.md');d.hidden=!d.hidden;return}
+  const pb=e.target.closest('.parbtn');if(pb){const l=pb.nextElementSibling;l.hidden=!l.hidden;pb.textContent=pb.textContent.replace(/^» (Mostrar|Ocultar)/,(_,w)=>'» '+(w==='Mostrar'?'Ocultar':'Mostrar'));return}
+  const ev=e.target.closest('.evo,.pmon');if(ev&&+ev.dataset.id!==dexId){openMon(+ev.dataset.id);return}
+});
 function closeSheet(){$('#sheet').hidden=true}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.close'))return closeSheet();const en=e.target.closest('.enc');if(en)openMon(+en.dataset.id)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeSheet();closeMenu();const v=$('#viewer');if(v.classList.contains('full')){v.classList.remove('full');requestAnimationFrame(fitZ)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(dexOpen){closeDex();return}closeModal();closeSheet();closeMenu();const v=$('#viewer');if(v.classList.contains('full')){v.classList.remove('full');requestAnimationFrame(fitZ)}}});
 
 /* ---------- MOVIMIENTOS ---------- */
 const MS=store.get('mf',{q:'',t:'',c:'',s:'p',d:-1});
@@ -557,7 +725,7 @@ function initEggs(){if(eggInit)return renderEggs();eggInit=true;
     const b=e.target.closest('.erow');if(b)openMon(+b.dataset.id)});
   renderEggs()}
 // los grupos de la ficha llevan al grupo
-document.addEventListener('click',e=>{const pl=e.target.closest('#sheetcard .egg');if(!pl)return;e.preventDefault();egSel=+pl.dataset.eg;store.set('eg',egSel);closeSheet();
+document.addEventListener('click',e=>{const pl=e.target.closest('#sheetcard .egg,#dex .egg');if(!pl)return;e.preventDefault();egSel=+pl.dataset.eg;store.set('eg',egSel);closeSheet();hideDex();
   if(location.hash==='#huevos')renderEggs();else location.hash='huevos'});
 
 /* ---------- MAPAS ---------- */
@@ -646,7 +814,7 @@ function route(){
   $('#subtitle').textContent=VIEWS[v];
   if(!done[v]){done[v]=1;if(v==='tipos'){buildChart();renderTipos()}if(v==='pokemon')renderPokemon();if(v==='movimientos')renderMoves();if(v==='naturalezas')renderNatures();if(v==='mapas')initMaps()}
   if(v==='huevos')initEggs();
-  window.scrollTo(0,0);closeMenu();
+  window.scrollTo(0,0);closeMenu();hideDex();
 }
 window.addEventListener('hashchange',route);
 

@@ -17,6 +17,7 @@ Abre la web de GitHub Pages en Chrome → menú ⋮ → **Añadir a pantalla de 
 git clone --depth 1 https://github.com/PokeAPI/pokeapi /tmp/pokeapi
 python3 tools/build_data.py /tmp/pokeapi/data/v2/csv data.json
 python3 tools/build_maps.py /tmp/pokeapi/data/v2/csv maps.json
+- `python3 tools/build_dex.py <csv> .` genera las fichas de `dex/` (necesita data.json y maps.json).
 ```
 Después sube la versión en `sw.js` (`tipodex-v1` → `v2`) para que los móviles recojan los datos nuevos.
 
