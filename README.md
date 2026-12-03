@@ -5,6 +5,7 @@ Pokédex personal en español, instalable en Android como app web (PWA) y usable
 - **Tipos:** tabla completa y calculadora de debilidades para uno o dos tipos.
 - **Pokémon:** lista con búsqueda, filtro por tipo, orden por estadísticas y ficha con habilidades y debilidades.
 - **Movimientos:** filtro por tipo y categoría, orden por poder, precisión, PP o prioridad.
+- **Naturalezas:** tabla 5×5 de qué sube y qué baja, con filtros y sabores favoritos.
 
 ## Instalar en Android
 Abre la web de GitHub Pages en Chrome → menú ⋮ → **Añadir a pantalla de inicio** (o **Instalar app**).

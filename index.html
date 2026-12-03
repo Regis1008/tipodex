@@ -54,7 +54,7 @@ h2{font:700 15px/1.2 var(--display);margin:0;text-transform:uppercase;letter-spa
 /* navegación inferior */
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-nav.bottom .in{display:grid;grid-template-columns:repeat(3,1fr);max-width:760px;margin:0 auto;height:var(--navh)}
+nav.bottom .in{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:0 auto;height:var(--navh)}
 nav.bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);text-decoration:none;font-size:12px;font-weight:600}
 nav.bottom a svg{width:24px;height:24px}
 nav.bottom a[aria-current="page"]{color:var(--accent)}
@@ -114,6 +114,22 @@ table.chart tr.hl td,table.chart td.hl{outline:1px solid var(--accent)}
 .mv .nums b{display:block;font-size:9.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
 .mv .nums .on{color:var(--accent);font-weight:700}
 .mv .desc{grid-column:2 / -1;padding:0 10px 10px;color:var(--muted);font-size:13.5px}
+
+/* naturalezas */
+.ntable{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px}
+.ntable th{font:700 10.5px/1.2 var(--body);letter-spacing:.04em;color:var(--muted);padding:6px 2px}
+.ntable thead th{color:var(--x4)}
+.ntable tbody th{color:var(--x05);text-align:left;width:46px}
+.ntable td{border:1px solid var(--line);text-align:center;padding:8px 1px;font-weight:600;background:var(--surface);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ntable td.neutral{color:var(--muted);font-weight:500;background:var(--surface2)}
+.ntable td.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.ntable .corner{font-weight:600;font-size:10px;color:var(--muted);text-align:left}
+.nat{display:grid;grid-template-columns:1fr auto;gap:4px 10px;background:var(--surface);border-radius:10px;padding:10px 12px;align-items:center}
+.nat.sel{outline:2px solid var(--accent)}
+.nat .nm{font:700 16px/1.2 var(--display)}
+.nat .eff{display:flex;gap:10px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;justify-content:flex-end}
+.nat .upv{color:var(--x05)}.nat .dnv{color:var(--x4)}
+.nat .fl{grid-column:1 / -1;color:var(--muted);font-size:13px}
 
 /* ficha */
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(5,6,10,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -194,6 +210,20 @@ footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
     <div class="list" id="m-list"></div>
   </section>
 
+  <section id="v-naturalezas" hidden>
+    <div class="section">
+      <h2>Tabla de naturalezas</h2>
+      <p class="hint">Filas: característica que sube un 10 %. Columnas: la que baja un 10 %. La diagonal son las naturalezas neutras. Toca una para ver los sabores.</p>
+      <div class="chartbox"><table class="ntable" id="ntable"></table></div>
+    </div>
+    <div class="tools">
+      <select id="n-up" aria-label="Sube"></select>
+      <select id="n-down" aria-label="Baja"></select>
+    </div>
+    <div class="count" id="n-count"></div>
+    <div class="list" id="n-list"></div>
+  </section>
+
   <footer class="note">App no oficial hecha por fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. Datos: PokeAPI.</footer>
 </main>
 
@@ -201,6 +231,7 @@ footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
   <a href="#tipos" data-v="tipos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Tipos</a>
   <a href="#pokemon" data-v="pokemon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="3"/></svg>Pokémon</a>
   <a href="#movimientos" data-v="movimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Movimientos</a>
+  <a href="#naturalezas" data-v="naturalezas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 8v6m-3-3h6"/></svg>Naturalezas</a>
 </div></nav>
 
 <div class="sheet" id="sheet" hidden><div class="card" id="sheetcard" role="dialog" aria-modal="true"></div></div>
@@ -331,8 +362,44 @@ function bindM(){
     if(ex)ex.remove();else b.insertAdjacentHTML('beforeend','<div class="desc">'+esc(m.d||'Sin descripción.')+'</div>')});
 }
 
+/* ---------- NATURALEZAS ---------- */
+const NST=['','Ataque','Defensa','At. Esp.','Def. Esp.','Velocidad'];
+const NAB=['','ATQ','DEF','AES','DES','VEL'];
+const FLAV=['','Picante','Seco','Dulce','Amargo','Ácido'];
+const NF=store.get('nf',{up:'',down:''});
+let nSel=null;
+function natLine(n){
+  const neu=n.up===n.down;
+  return '<div class="nat'+(nSel===n.id?' sel':'')+'" data-id="'+n.id+'"><span class="nm">'+esc(n.name)+'</span>'+
+    (neu?'<span class="eff" style="color:var(--muted)">Neutra</span>':'<span class="eff"><span class="upv">▲ '+NST[n.up]+'</span><span class="dnv">▼ '+NST[n.down]+'</span></span>')+
+    '<div class="fl">'+(neu?'Sin preferencia de sabor':'Le gusta lo '+FLAV[n.likes].toLowerCase()+' · no le gusta lo '+FLAV[n.hates].toLowerCase())+'</div></div>';
+}
+function renderNatures(){
+  const by={};D.natures.forEach(n=>by[n.up+'-'+n.down]=n);
+  let h='<thead><tr><th class="corner">▲ \\ ▼</th>'+[1,2,3,4,5].map(i=>'<th>'+NAB[i]+'</th>').join('')+'</tr></thead><tbody>';
+  for(let u=1;u<=5;u++){h+='<tr><th>'+NAB[u]+'</th>';for(let d=1;d<=5;d++){const n=by[u+'-'+d];h+='<td class="'+(u===d?'neutral':'')+(n&&nSel===n.id?' sel':'')+'" data-id="'+(n?n.id:'')+'">'+(n?esc(n.name):'')+'</td>'}h+='</tr>'}
+  $('#ntable').innerHTML=h+'</tbody>';
+  const up=+NF.up||0,dn=+NF.down||0;
+  const L=D.natures.filter(n=>(!up||n.up===up)&&(!dn||n.down===dn));
+  $('#n-count').textContent=L.length+(L.length===1?' naturaleza':' naturalezas');
+  $('#n-list').innerHTML=L.map(natLine).join('');
+}
+function bindN(){
+  const u=$('#n-up'),d=$('#n-down');
+  u.innerHTML='<option value="">Sube: cualquiera</option>'+[1,2,3,4,5].map(i=>'<option value="'+i+'">Sube '+NST[i]+'</option>').join('');
+  d.innerHTML='<option value="">Baja: cualquiera</option>'+[1,2,3,4,5].map(i=>'<option value="'+i+'">Baja '+NST[i]+'</option>').join('');
+  u.value=NF.up;d.value=NF.down;
+  const upd=()=>{NF.up=u.value;NF.down=d.value;store.set('nf',NF);renderNatures()};
+  u.addEventListener('change',upd);d.addEventListener('change',upd);
+  $('#ntable').addEventListener('click',e=>{const td=e.target.closest('td');if(!td||!td.dataset.id)return;
+    const n=D.natures.find(x=>x.id===+td.dataset.id);nSel=n.id;
+    if(n.up===n.down){NF.up='';NF.down=''}else{NF.up=String(n.up);NF.down=String(n.down)}
+    u.value=NF.up;d.value=NF.down;store.set('nf',NF);renderNatures();
+    const el=document.querySelector('#n-list .nat.sel');if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})});
+}
+
 /* ---------- RUTAS ---------- */
-const VIEWS={tipos:'Tabla de tipos',pokemon:'Lista de Pokémon',movimientos:'Movimientos'};
+const VIEWS={tipos:'Tabla de tipos',pokemon:'Lista de Pokémon',movimientos:'Movimientos',naturalezas:'Naturalezas'};
 const done={};
 function route(){
   let v=location.hash.slice(1);if(!VIEWS[v])v=store.get('view','tipos');if(!VIEWS[v])v='tipos';
@@ -340,7 +407,7 @@ function route(){
   for(const k in VIEWS)$('#v-'+k).hidden=k!==v;
   document.querySelectorAll('nav.bottom a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
   $('#subtitle').textContent=VIEWS[v];
-  if(!done[v]){done[v]=1;if(v==='tipos'){buildChart();renderTipos()}if(v==='pokemon')renderPokemon();if(v==='movimientos')renderMoves()}
+  if(!done[v]){done[v]=1;if(v==='tipos'){buildChart();renderTipos()}if(v==='pokemon')renderPokemon();if(v==='movimientos')renderMoves();if(v==='naturalezas')renderNatures()}
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -348,7 +415,7 @@ window.addEventListener('hashchange',route);
 fetch('data.json').then(r=>r.json()).then(d=>{
   D=d;CH=d.chart;d.types.forEach(t=>TY[t.id]=t);
   d.pokemon.forEach(p=>p.tot=p.s.reduce((a,b)=>a+b,0));
-  $('#loading').hidden=true;bindP();bindM();route();
+  $('#loading').hidden=true;bindP();bindM();bindN();route();
 }).catch(()=>{$('#loading').textContent='No se pudieron cargar los datos. Comprueba la conexión y vuelve a abrir la app.'});
 
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}

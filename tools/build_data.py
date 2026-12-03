@@ -54,5 +54,9 @@ for m in rd('moves'):
     if int(m['id'])>=10000 or m['id'] not in mn: continue
     i=lambda k:int(m[k]) if m[k] else None
     M.append({'id':i('id'),'name':mn[m['id']],'t':i('type_id'),'c':i('damage_class_id'),'p':i('power'),'pp':i('pp'),'a':i('accuracy'),'pr':i('priority'),'g':i('generation_id'),'d':mf.get(m['id'],(0,''))[1]})
-json.dump({'types':T,'chart':chart,'pokemon':P,'moves':M},open(OUT,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+nn={r['nature_id']:r['name'] for r in rd('nature_names') if r['local_language_id']=='7'}
+N=[{'id':int(r['id']),'name':nn.get(r['id'],r['identifier']),'up':int(r['increased_stat_id'])-1,'down':int(r['decreased_stat_id'])-1,
+    'likes':int(r['likes_flavor_id']),'hates':int(r['hates_flavor_id'])} for r in rd('natures')]
+N.sort(key=lambda x:x['name'])
+json.dump({'types':T,'chart':chart,'pokemon':P,'moves':M,'natures':N},open(OUT,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(T),len(P),len(M))
