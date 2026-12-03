@@ -511,13 +511,13 @@ $('#drawer').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()})
 const WD='https://images.wikidexcdn.net/mwuploads/wikidex/';
 const REGIONS=[
  {k:'kanto',n:'Kanto',img:WD+'5/5b/latest/20180712231931/Mapa_de_Kanto_LGPE.png',src:'https://www.wikidex.net/wiki/Kanto'},
- {k:'johto',n:'Johto',img:WD+'0/0f/latest/20210705182455/Mapa_Kanto_y_Johto.jpg',src:'https://www.wikidex.net/wiki/Johto',note:'Johto y Kanto juntos'},
+ {k:'johto',n:'Johto',img:WD+'f/fe/latest/20260731235359/Johto_HGSS.png',src:'https://www.wikidex.net/wiki/Archivo:Johto_HGSS.png'},
  {k:'hoenn',n:'Hoenn',img:WD+'7/73/latest/20141112124305/Mapa_de_Hoenn_ROZA_se%C3%B1alizado.png',src:'https://www.wikidex.net/wiki/Hoenn'},
- {k:'sinnoh',n:'Sinnoh',img:WD+'c/c7/latest/20211208122552/Mapa_Sinnoh_DBPR.png',src:'https://www.wikidex.net/wiki/Sinnoh'},
- {k:'teselia',n:'Teselia',img:WD+'a/af/latest/20110518162922/Teselia_Mapa_Completo.png',src:'https://www.wikidex.net/wiki/Teselia'},
+ {k:'sinnoh',n:'Sinnoh',img:WD+'thumb/d/d2/latest/20210825190744/Sinnoh_DBPR.png/2600px-Sinnoh_DBPR.png',src:'https://www.wikidex.net/wiki/Archivo:Sinnoh_DBPR.png'},
+ {k:'teselia',n:'Teselia',img:WD+'2/29/latest/20160818015101/Teselia_N2B2.png',src:'https://www.wikidex.net/wiki/Archivo:Teselia_N2B2.png'},
  {k:'kalos',n:'Kalos',img:WD+'7/7e/latest/20140917104423/Mapa_de_Kalos_XY_se%C3%B1alizado.png',src:'https://www.wikidex.net/wiki/Kalos'},
  {k:'alola',n:'Alola',img:WD+'2/2d/latest/20180208020259/Mapa_Alola_se%C3%B1alizado_SL.png',src:'https://www.wikidex.net/wiki/Alola'},
- {k:'galar',n:'Galar',img:WD+'e/ef/latest/20191117110252/Mapa_Galar_EpEc.png',src:'https://www.wikidex.net/wiki/Galar'},
+ {k:'galar',n:'Galar',img:WD+'thumb/4/41/latest/20190227161647/Galar.png/2600px-Galar.png',src:'https://www.wikidex.net/wiki/Archivo:Galar.png'},
  {k:'hisui',n:'Hisui',img:'https://static.wikia.nocookie.net/pokemon/images/6/6b/Legends_Arceus_Hisui_Map.png/revision/latest?cb=20230617195341',src:'https://pokemon.fandom.com/wiki/File:Legends_Arceus_Hisui_Map.png',by:'Pokémon Wiki (Fandom)'},
  {k:'paldea',n:'Paldea',img:WD+'9/96/latest/20230917213245/Mapa_de_Paldea_con_nombres.png',src:'https://www.wikidex.net/wiki/Paldea'}];
 let MAPS=null,curReg=store.get('region','kanto');
