@@ -58,5 +58,10 @@ nn={r['nature_id']:r['name'] for r in rd('nature_names') if r['local_language_id
 N=[{'id':int(r['id']),'name':nn.get(r['id'],r['identifier']),'up':int(r['increased_stat_id'])-1,'down':int(r['decreased_stat_id'])-1,
     'likes':int(r['likes_flavor_id']),'hates':int(r['hates_flavor_id'])} for r in rd('natures')]
 N.sort(key=lambda x:x['name'])
-json.dump({'types':T,'chart':chart,'pokemon':P,'moves':M,'natures':N},open(OUT,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+egn={r['egg_group_id']:r['name'] for r in rd('egg_group_prose') if r['local_language_id']=='7'}
+EG=[{'id':int(r['id']),'key':r['identifier'],'name':egn.get(r['id'],r['identifier'])} for r in rd('egg_groups')]
+spe={}
+for r in rd('pokemon_egg_groups'): spe.setdefault(r['species_id'],[]).append(int(r['egg_group_id']))
+SP={r['id']:{'eg':sorted(spe.get(r['id'],[])),'gr':int(r['gender_rate']),'hc':int(r['hatch_counter'] or 0)} for r in rd('pokemon_species')}
+json.dump({'types':T,'chart':chart,'pokemon':P,'moves':M,'natures':N,'eggGroups':EG,'species':SP},open(OUT,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(T),len(P),len(M))

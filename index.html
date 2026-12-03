@@ -156,6 +156,19 @@ table.chart tr.hl td,table.chart td.hl{outline:1px solid var(--accent)}
 .nat .upv{color:var(--x05)}.nat .dnv{color:var(--x4)}
 .nat .fl{grid-column:1 / -1;color:var(--muted);font-size:13px}
 
+/* grupos huevo */
+.eggs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.eggs button,.egg{border:0;border-radius:4px;padding:10px 6px;color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;background:var(--ec);text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);opacity:.6}
+.eggs button[aria-pressed="true"]{opacity:1;outline:3px solid var(--fg);outline-offset:-3px}
+.egg{display:inline-flex;opacity:1;text-decoration:none;padding:3px 9px;font-size:12.5px;border-radius:6px}
+.erow{display:grid;grid-template-columns:56px 1fr;gap:2px 10px;align-items:center;background:var(--surface);border-radius:10px;padding:6px 10px;border:0;text-align:left;width:100%;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 70px}
+.erow .spr{width:56px;height:56px;grid-row:span 2}
+.erow .spr img{width:68px;height:68px;margin:-6px}
+.erow .nm{font:700 15.5px/1.2 var(--display)}
+.erow .sub{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px;color:var(--muted)}
+.gbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--surface2);margin-top:4px}
+.gbar i{display:block;height:100%}
+
 /* mapas */
 .regions{display:flex;gap:6px;overflow-x:auto;padding-block:12px 10px;scrollbar-width:none}
 .regions button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer}
@@ -285,6 +298,16 @@ footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
     <div class="list" id="n-list"></div>
   </section>
 
+  <section id="v-huevos" hidden>
+    <div class="section">
+      <p class="hint">Dos Pokémon pueden criar si comparten al menos un grupo huevo y son de distinto sexo. Ditto cría con cualquiera salvo los del grupo Desconocido.</p>
+      <div class="eggs" id="eggs"></div>
+    </div>
+    <div class="tools"><input type="search" id="e-q" placeholder="Buscar Pokémon en este grupo" autocomplete="off"></div>
+    <div class="count" id="e-count"></div>
+    <div class="list" id="e-list"></div>
+  </section>
+
   <section id="v-mapas" hidden>
     <div class="regions" id="regions" role="tablist" aria-label="Regiones"></div>
     <div class="viewer" id="viewer">
@@ -312,6 +335,7 @@ footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
   <a href="#pokemon" data-v="pokemon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="3"/></svg>Pokémon</a>
   <a href="#movimientos" data-v="movimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Movimientos</a>
   <a href="#naturalezas" data-v="naturalezas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 8v6m-3-3h6"/></svg>Naturalezas</a>
+  <a href="#huevos" data-v="huevos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3.6 0 7 5.4 7 10a7 7 0 0 1-14 0c0-4.6 3.4-10 7-10z"/></svg>Grupos Huevo</a>
   <a href="#mapas" data-v="mapas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14m6-12v14"/></svg>Mapas</a>
 </div></nav>
 
@@ -425,6 +449,7 @@ function openMon(id){
     '<div style="font:800 22px/1.15 var(--display)">'+esc(p.name)+'</div><div class="pills" style="display:flex;gap:5px;margin-top:6px">'+p.t.map(pill).join('')+'</div></div>'+
     '<button class="close" type="button" aria-label="Cerrar">×</button></div>'+
     '<div class="kv"><div><span>Altura</span> '+(p.h/10).toLocaleString('es')+' m</div><div><span>Peso</span> '+(p.w/10).toLocaleString('es')+' kg</div></div>'+
+    (sp=>sp?'<div class="section" style="padding:0"><h2>Crianza</h2><div class="kv" style="align-items:center"><div><span>Grupo huevo</span> '+sp.eg.map(eggPill).join(' ')+'</div><div><span>Eclosión</span> '+sp.hc+' ciclos (≈'+(sp.hc*257).toLocaleString('es')+' pasos)</div></div><div style="font-size:14px">'+genderTxt(sp.gr)+genderBar(sp.gr)+'</div></div>':'')(D.species[p.n])+
     '<div class="section" style="padding:0"><h2>Habilidades</h2><div class="abil">'+p.ab.map(([n,h])=>'<span class="'+(h?'h':'')+'">'+esc(n)+(h?' · oculta':'')+'</span>').join('')+'</div></div>'+
     '<div class="section" style="padding:0"><h2>Estadísticas base</h2><div class="bars">'+p.s.map((v,i)=>'<div class="bar"><span class="lab">'+STATL[i]+'</span><span class="v">'+v+'</span><span class="t"><i style="width:'+Math.min(100,v/255*100)+'%;--bc:'+STATC[i]+'"></i></span></div>').join('')+
     '<div class="bar"><span class="lab">Total</span><span class="v">'+p.tot+'</span><span></span></div></div></div>'+
@@ -507,6 +532,34 @@ function closeMenu(){$('#drawer').classList.remove('open');$('#scrim').hidden=tr
 $('#menubtn').addEventListener('click',openMenu);$('#scrim').addEventListener('click',closeMenu);
 $('#drawer').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 
+/* ---------- GRUPOS HUEVO ---------- */
+const EGC={monster:'#b0566a',water1:'#4f8fd6',bug:'#8fa31c',flying:'#8c7fd8',ground:'#b98a4a',fairy:'#e07fa6',plant:'#4fa14a',humanshape:'#c46a3c',
+ water3:'#2f6fa8',mineral:'#8a8a7a',indeterminate:'#7a63a0',water2:'#3fa3b5',ditto:'#a271b8',dragon:'#5a4ad1','no-eggs':'#5f6573'};
+const EGN=id=>D.eggGroups.find(g=>g.id===id);
+function eggPill(id){const g=EGN(id);return '<a class="egg" href="#huevos" data-eg="'+id+'" style="--ec:'+EGC[g.key]+'">'+esc(g.name)+'</a>'}
+function genderTxt(gr){if(gr<0)return 'Sin sexo';const f=gr/8*100;return '♂ '+(100-f).toLocaleString('es',{maximumFractionDigits:1})+' % · ♀ '+f.toLocaleString('es',{maximumFractionDigits:1})+' %'}
+function genderBar(gr){if(gr<0)return '<div class="gbar"><i style="width:100%;background:var(--x0)"></i></div>';const f=gr/8*100;return '<div class="gbar"><i style="width:'+(100-f)+'%;background:#4f8fd6"></i><i style="width:'+f+'%;background:#e07fa6"></i></div>'}
+let egSel=store.get('eg',1);
+function renderEggs(){
+  $('#eggs').innerHTML=D.eggGroups.map(g=>'<button type="button" data-eg="'+g.id+'" style="--ec:'+EGC[g.key]+'" aria-pressed="'+(g.id===egSel)+'">'+esc(g.name)+'</button>').join('');
+  const q=norm($('#e-q').value.trim());
+  const L=D.pokemon.filter(p=>p.def&&(D.species[p.n]?.eg||[]).includes(egSel)&&(!q||norm(p.name).includes(q)));
+  $('#e-count').textContent=L.length+' Pokémon en el grupo '+EGN(egSel).name;
+  $('#e-list').innerHTML=L.map(p=>{const sp=D.species[p.n];const other=sp.eg.filter(e=>e!==egSel);
+    return '<button type="button" class="erow" data-id="'+p.id+'"><span class="spr">'+imgTag(p.id)+'</span><div><span class="nm">'+esc(p.name)+'</span> <span class="num" style="color:var(--muted);font-size:12px">#'+String(p.n).padStart(4,'0')+'</span></div>'+
+    '<div class="sub">'+(other.length?'También: '+other.map(eggPill).join(''):'Solo este grupo')+' · '+(sp.gr<0?'Sin sexo':genderTxt(sp.gr))+'</div></button>'}).join('');
+}
+let eggInit=false;
+function initEggs(){if(eggInit)return renderEggs();eggInit=true;
+  $('#eggs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;egSel=+b.dataset.eg;store.set('eg',egSel);renderEggs()});
+  let tm;$('#e-q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(renderEggs,150)});
+  $('#e-list').addEventListener('click',e=>{const pl=e.target.closest('.egg');if(pl){e.preventDefault();egSel=+pl.dataset.eg;store.set('eg',egSel);renderEggs();scrollTo(0,0);return}
+    const b=e.target.closest('.erow');if(b)openMon(+b.dataset.id)});
+  renderEggs()}
+// los grupos de la ficha llevan al grupo
+document.addEventListener('click',e=>{const pl=e.target.closest('#sheetcard .egg');if(!pl)return;e.preventDefault();egSel=+pl.dataset.eg;store.set('eg',egSel);closeSheet();
+  if(location.hash==='#huevos')renderEggs();else location.hash='huevos'});
+
 /* ---------- MAPAS ---------- */
 const WD='https://images.wikidexcdn.net/mwuploads/wikidex/';
 const REGIONS=[
@@ -583,7 +636,7 @@ function initMaps(){
 }
 
 /* ---------- RUTAS ---------- */
-const VIEWS={tipos:'Tabla de tipos',pokemon:'Lista de Pokémon',movimientos:'Movimientos',naturalezas:'Naturalezas',mapas:'Mapas'};
+const VIEWS={tipos:'Tabla de tipos',pokemon:'Lista de Pokémon',movimientos:'Movimientos',naturalezas:'Naturalezas',huevos:'Grupos Huevo',mapas:'Mapas'};
 const done={};
 function route(){
   let v=location.hash.slice(1);if(!VIEWS[v])v=store.get('view','tipos');if(!VIEWS[v])v='tipos';
@@ -592,6 +645,7 @@ function route(){
   document.querySelectorAll('nav.drawer a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
   $('#subtitle').textContent=VIEWS[v];
   if(!done[v]){done[v]=1;if(v==='tipos'){buildChart();renderTipos()}if(v==='pokemon')renderPokemon();if(v==='movimientos')renderMoves();if(v==='naturalezas')renderNatures();if(v==='mapas')initMaps()}
+  if(v==='huevos')initEggs();
   window.scrollTo(0,0);closeMenu();
 }
 window.addEventListener('hashchange',route);

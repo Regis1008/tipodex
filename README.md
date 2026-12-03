@@ -6,6 +6,7 @@ Pokédex personal en español, instalable en Android como app web (PWA) y usable
 - **Pokémon:** lista con búsqueda, filtro por tipo, orden por estadísticas y ficha con habilidades y debilidades.
 - **Movimientos:** filtro por tipo y categoría, orden por poder, precisión, PP o prioridad.
 - **Naturalezas:** tabla 5×5 de qué sube y qué baja, con filtros y sabores favoritos.
+- **Grupos Huevo:** los 15 grupos con sus Pokémon, y en cada ficha el grupo, los ciclos de eclosión y el reparto de sexos.
 - **Mapas:** mapas de las 10 regiones con zoom (pellizcar, doble toque o botones) y lista de lugares con los Pokémon salvajes de cada uno. Las imágenes de los mapas se cargan desde WikiDex y Pokémon Wiki (Fandom); no se guardan en este repositorio.
 
 ## Instalar en Android
