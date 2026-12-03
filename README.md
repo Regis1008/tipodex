@@ -6,6 +6,7 @@ Pokédex personal en español, instalable en Android como app web (PWA) y usable
 - **Pokémon:** lista con búsqueda, filtro por tipo, orden por estadísticas y ficha con habilidades y debilidades.
 - **Movimientos:** filtro por tipo y categoría, orden por poder, precisión, PP o prioridad.
 - **Naturalezas:** tabla 5×5 de qué sube y qué baja, con filtros y sabores favoritos.
+- **Mapas:** mapas de las 10 regiones con zoom (pellizcar, doble toque o botones) y lista de lugares con los Pokémon salvajes de cada uno. Las imágenes de los mapas se cargan desde WikiDex y Pokémon Wiki (Fandom); no se guardan en este repositorio.
 
 ## Instalar en Android
 Abre la web de GitHub Pages en Chrome → menú ⋮ → **Añadir a pantalla de inicio** (o **Instalar app**).
@@ -14,6 +15,7 @@ Abre la web de GitHub Pages en Chrome → menú ⋮ → **Añadir a pantalla de 
 ```
 git clone --depth 1 https://github.com/PokeAPI/pokeapi /tmp/pokeapi
 python3 tools/build_data.py /tmp/pokeapi/data/v2/csv data.json
+python3 tools/build_maps.py /tmp/pokeapi/data/v2/csv maps.json
 ```
 Después sube la versión en `sw.js` (`tipodex-v1` → `v2`) para que los móviles recojan los datos nuevos.
 

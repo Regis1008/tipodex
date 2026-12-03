@@ -1,11 +1,11 @@
-const V='tipodex-v5';
-const SHELL=['./','index.html','data.json','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='tipodex-v6';
+const SHELL=['./','index.html','data.json','maps.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='tipodex-img').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET')return;
-  if(u.hostname==='raw.githubusercontent.com'){ // sprites: caché primero, se guardan al verlos
+  if(['raw.githubusercontent.com','images.wikidexcdn.net','static.wikia.nocookie.net'].includes(u.hostname)){ // sprites y mapas: caché primero, se guardan al verlos
     e.respondWith(caches.open('tipodex-img').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(res=>{if(res.ok||res.type==='opaque')c.put(e.request,res.clone());return res}))));
     return;
   }

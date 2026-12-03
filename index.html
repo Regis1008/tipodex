@@ -25,7 +25,7 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--body);-webkit-tap-highlight-color:transparent;
-  padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px))}
+  padding-bottom:env(safe-area-inset-bottom,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 [hidden]{display:none!important}
 button,select,input{font:inherit;color:inherit}
@@ -45,12 +45,18 @@ h2{font:700 15px/1.2 var(--display);margin:0;text-transform:uppercase;letter-spa
 .count{color:var(--muted);font-size:13px;padding-bottom:6px}
 
 /* navegación inferior */
-nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
-  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-nav.bottom .in{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:0 auto;height:var(--navh)}
-nav.bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);text-decoration:none;font-size:12px;font-weight:600}
-nav.bottom a svg{width:24px;height:24px}
-nav.bottom a[aria-current="page"]{color:var(--accent)}
+/* menú lateral */
+.menubtn{border:0;background:none;padding:6px;margin-left:-6px;cursor:pointer;color:var(--fg);display:grid;place-items:center}
+.menubtn svg{width:26px;height:26px}
+.scrim{position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.45)}
+nav.drawer{position:fixed;top:0;bottom:0;left:0;z-index:50;width:min(300px,82vw);background:var(--surface);box-shadow:4px 0 24px rgba(0,0,0,.25);
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 0 calc(env(safe-area-inset-bottom,0px) + 14px) env(safe-area-inset-left,0px);overflow-y:auto;transform:translateX(-105%);transition:transform .2s ease}
+nav.drawer.open{transform:none}
+nav.drawer .dh{display:flex;align-items:center;gap:10px;padding:4px 18px 14px;font:800 20px var(--display);border-bottom:1px solid var(--line);margin-bottom:6px}
+nav.drawer a{display:flex;align-items:center;gap:16px;padding:14px 18px;color:var(--fg);text-decoration:none;font-size:17px;border-bottom:1px solid var(--line)}
+nav.drawer a svg{width:26px;height:26px;color:var(--muted);flex:none}
+nav.drawer a[aria-current="page"]{background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:600}
+nav.drawer a[aria-current="page"] svg{color:var(--accent)}
 
 /* tipos */
 .pill{display:inline-flex;align-items:center;border-radius:6px;padding:2px 8px;font:600 12px/1.5 var(--body);color:#fff;background:var(--tc);text-shadow:0 1px 1px rgba(0,0,0,.35);white-space:nowrap}
@@ -150,6 +156,29 @@ table.chart tr.hl td,table.chart td.hl{outline:1px solid var(--accent)}
 .nat .upv{color:var(--x05)}.nat .dnv{color:var(--x4)}
 .nat .fl{grid-column:1 / -1;color:var(--muted);font-size:13px}
 
+/* mapas */
+.regions{display:flex;gap:6px;overflow-x:auto;padding-block:12px 10px;scrollbar-width:none}
+.regions button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.regions button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.viewer{position:relative;height:min(62vh,560px);background:#cfd8dc;border-radius:10px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.viewer.full{position:fixed;inset:0;height:auto;z-index:60;border-radius:0}
+.viewer img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;will-change:transform;image-rendering:auto}
+.vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#37474f;font-size:14px;text-align:center;padding:20px}
+.vctl{position:absolute;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;gap:6px}
+.viewer:not(.full) .vctl{right:10px;bottom:10px}
+.vctl button{width:42px;height:42px;border-radius:10px;border:0;background:rgba(255,255,255,.92);color:#222;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center}
+.vctl svg{width:20px;height:20px}
+.credit{color:var(--muted);font-size:12px;margin:6px 0 0}
+.credit a{color:inherit}
+.loc{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:0;border-radius:10px;padding:12px 14px;text-align:left;width:100%;cursor:pointer;font-size:15.5px;font-weight:600}
+.loc span{color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+.enc{display:grid;grid-template-columns:56px 1fr;gap:2px 10px;align-items:center;background:var(--surface);border-radius:10px;padding:6px 10px;border:0;text-align:left;width:100%;cursor:pointer}
+.enc .spr{width:56px;height:56px;grid-row:span 2}
+.enc .spr img{width:68px;height:68px;margin:-6px}
+.enc .nm{font:700 15px/1.2 var(--display)}
+.enc .lv{color:var(--muted);font-weight:500;font-size:13px;margin-left:6px}
+.enc .meta{font-size:12.5px;color:var(--muted);line-height:1.35}
+
 /* ficha */
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(5,6,10,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet .card{background:var(--bg);width:100%;max-width:760px;max-height:92%;overflow-y:auto;border-radius:18px 18px 0 0;
@@ -175,6 +204,7 @@ footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
 </head>
 <body>
 <header class="top"><div class="wrap">
+  <button type="button" class="menubtn" id="menubtn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#ffcb45"/><path d="M9 11h14M16 11v13" stroke="#1b1600" stroke-width="3.4" stroke-linecap="round"/><circle cx="23" cy="22" r="3" fill="#e2452f"/></svg>
   <h1>Tipodex<small id="subtitle">Tabla de tipos</small></h1>
 </div></header>
@@ -255,14 +285,34 @@ footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
     <div class="list" id="n-list"></div>
   </section>
 
+  <section id="v-mapas" hidden>
+    <div class="regions" id="regions" role="tablist" aria-label="Regiones"></div>
+    <div class="viewer" id="viewer">
+      <img id="mapimg" alt="" draggable="false">
+      <div class="vmsg" id="vmsg">Cargando mapa…</div>
+      <div class="vctl">
+        <button type="button" id="zin" aria-label="Acercar">+</button>
+        <button type="button" id="zout" aria-label="Alejar">−</button>
+        <button type="button" id="zfit" aria-label="Ver mapa entero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+        <button type="button" id="zfull" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+      </div>
+    </div>
+    <p class="credit" id="credit"></p>
+    <div class="tools"><input type="search" id="l-q" placeholder="Buscar ruta o lugar" autocomplete="off"></div>
+    <div class="count" id="l-count"></div>
+    <div class="list" id="l-list"></div>
+  </section>
+
   <footer class="note">App no oficial hecha por fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. Datos: PokeAPI.</footer>
 </main>
 
-<nav class="bottom" aria-label="Secciones"><div class="in">
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Secciones"><div class="dh">Tipodex</div><div class="in">
   <a href="#tipos" data-v="tipos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Tipos</a>
   <a href="#pokemon" data-v="pokemon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="3"/></svg>Pokémon</a>
   <a href="#movimientos" data-v="movimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Movimientos</a>
   <a href="#naturalezas" data-v="naturalezas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 8v6m-3-3h6"/></svg>Naturalezas</a>
+  <a href="#mapas" data-v="mapas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14m6-12v14"/></svg>Mapas</a>
 </div></nav>
 
 <div class="modal" id="modal" hidden><div class="box" id="modalbox" role="dialog" aria-modal="true"></div></div>
@@ -382,8 +432,8 @@ function openMon(id){
   $('#sheet').hidden=false;c.scrollTop=0;c.querySelector('.close').focus();
 }
 function closeSheet(){$('#sheet').hidden=true}
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.close'))closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeSheet()}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.close'))return closeSheet();const en=e.target.closest('.enc');if(en)openMon(+en.dataset.id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeSheet();closeMenu();const v=$('#viewer');if(v.classList.contains('full')){v.classList.remove('full');requestAnimationFrame(fitZ)}}});
 
 /* ---------- MOVIMIENTOS ---------- */
 const MS=store.get('mf',{q:'',t:'',c:'',s:'p',d:-1});
@@ -451,17 +501,98 @@ function bindN(){
     const el=document.querySelector('#n-list .nat.sel');if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})});
 }
 
+/* ---------- MENÚ ---------- */
+function openMenu(){$('#drawer').classList.add('open');$('#scrim').hidden=false;$('#menubtn').setAttribute('aria-expanded','true')}
+function closeMenu(){$('#drawer').classList.remove('open');$('#scrim').hidden=true;$('#menubtn').setAttribute('aria-expanded','false')}
+$('#menubtn').addEventListener('click',openMenu);$('#scrim').addEventListener('click',closeMenu);
+$('#drawer').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+
+/* ---------- MAPAS ---------- */
+const WD='https://images.wikidexcdn.net/mwuploads/wikidex/';
+const REGIONS=[
+ {k:'kanto',n:'Kanto',img:WD+'5/5b/latest/20180712231931/Mapa_de_Kanto_LGPE.png',src:'https://www.wikidex.net/wiki/Kanto'},
+ {k:'johto',n:'Johto',img:WD+'0/0f/latest/20210705182455/Mapa_Kanto_y_Johto.jpg',src:'https://www.wikidex.net/wiki/Johto',note:'Johto y Kanto juntos'},
+ {k:'hoenn',n:'Hoenn',img:WD+'7/73/latest/20141112124305/Mapa_de_Hoenn_ROZA_se%C3%B1alizado.png',src:'https://www.wikidex.net/wiki/Hoenn'},
+ {k:'sinnoh',n:'Sinnoh',img:WD+'c/c7/latest/20211208122552/Mapa_Sinnoh_DBPR.png',src:'https://www.wikidex.net/wiki/Sinnoh'},
+ {k:'teselia',n:'Teselia',img:WD+'a/af/latest/20110518162922/Teselia_Mapa_Completo.png',src:'https://www.wikidex.net/wiki/Teselia'},
+ {k:'kalos',n:'Kalos',img:WD+'7/7e/latest/20140917104423/Mapa_de_Kalos_XY_se%C3%B1alizado.png',src:'https://www.wikidex.net/wiki/Kalos'},
+ {k:'alola',n:'Alola',img:WD+'2/2d/latest/20180208020259/Mapa_Alola_se%C3%B1alizado_SL.png',src:'https://www.wikidex.net/wiki/Alola'},
+ {k:'galar',n:'Galar',img:WD+'e/ef/latest/20191117110252/Mapa_Galar_EpEc.png',src:'https://www.wikidex.net/wiki/Galar'},
+ {k:'hisui',n:'Hisui',img:'https://static.wikia.nocookie.net/pokemon/images/6/6b/Legends_Arceus_Hisui_Map.png/revision/latest?cb=20230617195341',src:'https://pokemon.fandom.com/wiki/File:Legends_Arceus_Hisui_Map.png',by:'Pokémon Wiki (Fandom)'},
+ {k:'paldea',n:'Paldea',img:WD+'9/96/latest/20230917213245/Mapa_de_Paldea_con_nombres.png',src:'https://www.wikidex.net/wiki/Paldea'}];
+let MAPS=null,curReg=store.get('region','kanto');
+const Z={s:1,x:0,y:0,min:1,iw:0,ih:0};
+function applyZ(){$('#mapimg').style.transform='translate('+Z.x+'px,'+Z.y+'px) scale('+Z.s+')'}
+function clampZ(){const v=$('#viewer'),W=v.clientWidth,H=v.clientHeight,w=Z.iw*Z.s,h=Z.ih*Z.s;
+  Z.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,Z.x));Z.y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,Z.y))}
+function fitZ(){const v=$('#viewer');if(!Z.iw)return;Z.min=Math.min(v.clientWidth/Z.iw,v.clientHeight/Z.ih);Z.s=Z.min;clampZ();applyZ()}
+function zoomAt(f,cx,cy){const ns=Math.max(Z.min,Math.min(Z.min*10,Z.s*f));const r=ns/Z.s;Z.x=cx-(cx-Z.x)*r;Z.y=cy-(cy-Z.y)*r;Z.s=ns;clampZ();applyZ()}
+function showRegion(k){
+  const R=REGIONS.find(r=>r.k===k)||REGIONS[0];curReg=R.k;store.set('region',R.k);
+  document.querySelectorAll('#regions button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===R.k));
+  const img=$('#mapimg');Z.iw=0;img.hidden=true;$('#vmsg').hidden=false;$('#vmsg').textContent='Cargando mapa de '+R.n+'…';
+  img.onload=()=>{if(curReg!==R.k)return;Z.iw=img.naturalWidth;Z.ih=img.naturalHeight;img.hidden=false;$('#vmsg').hidden=true;fitZ()};
+  img.onerror=()=>{$('#vmsg').textContent='No se pudo cargar el mapa. Necesitas conexión la primera vez que lo abres.'};
+  img.src=R.img;
+  $('#credit').innerHTML=(R.note?esc(R.note)+'. ':'')+'Mapa: <a href="'+R.src+'" target="_blank" rel="noopener">'+esc(R.by||'WikiDex')+'</a>';
+  renderLocs();
+}
+function renderLocs(){
+  const L=(MAPS&&MAPS.regions[curReg])||[];const q=norm($('#l-q').value.trim());
+  const F=L.filter(l=>!q||norm(l.name).includes(q));
+  const withE=F.filter(l=>l.e.length).length;
+  $('#l-count').textContent=MAPS?(F.length+' lugares'+(withE<F.length?' · '+withE+' con datos de Pokémon salvajes':'')):'Cargando lugares…';
+  $('#l-list').innerHTML=F.map(l=>'<button type="button" class="loc" data-id="'+l.id+'">'+esc(l.name)+'<span>'+(l.e.length?l.e.length+' Pokémon':'sin datos')+'</span></button>').join('');
+}
+function openLoc(id){
+  const l=MAPS.regions[curReg].find(x=>x.id===id);const P={};D.pokemon.forEach(p=>P[p.id]=p);
+  const c=$('#sheetcard');
+  c.innerHTML='<div class="top" style="grid-template-columns:1fr auto"><div><div class="num" style="color:var(--muted);font-size:13px">'+esc(REGIONS.find(r=>r.k===curReg).n)+'</div><div style="font:800 22px/1.15 var(--display)">'+esc(l.name)+'</div></div><button class="close" type="button" aria-label="Cerrar">×</button></div>'+
+   (l.e.length?'<div class="list" style="padding:0">'+l.e.map(([pid,lo,hi,ms,vs])=>{const p=P[pid];if(!p)return'';
+     return '<button type="button" class="enc" data-id="'+pid+'"><span class="spr">'+imgTag(pid)+'</span><div><span class="nm">'+esc(p.name)+'</span><span class="lv">Nv. '+(lo===hi?lo:lo+'–'+hi)+'</span></div>'+
+     '<div class="meta">'+ms.map(m=>esc(MAPS.methods[m])).join(' · ')+'<br>'+vs.map(v=>esc(MAPS.versions[v]||v)).join(', ')+'</div></button>'}).join('')+'</div>'
+   :'<p class="hint">No hay datos de Pokémon salvajes para este lugar.</p>');
+  $('#sheet').hidden=false;c.scrollTop=0;
+}
+let mapsInit=false;
+function initMaps(){
+  if(mapsInit)return;mapsInit=true;
+  $('#regions').innerHTML=REGIONS.map(r=>'<button type="button" role="tab" data-k="'+r.k+'">'+r.n+'</button>').join('');
+  $('#regions').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showRegion(b.dataset.k)});
+  showRegion(curReg);
+  fetch('maps.json').then(r=>r.json()).then(m=>{MAPS=m;renderLocs()}).catch(()=>{$('#l-count').textContent='No se pudieron cargar los lugares.'});
+  let tm;$('#l-q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(renderLocs,150)});
+  $('#l-list').addEventListener('click',e=>{const b=e.target.closest('.loc');if(b&&MAPS)openLoc(+b.dataset.id)});
+  const v=$('#viewer'),pts=new Map();let last=null,lastTap=0;
+  const rel=e=>{const r=v.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  v.addEventListener('pointerdown',e=>{if(e.target.closest('.vctl'))return;v.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));last=null;
+    if(pts.size===1){const now=Date.now();if(now-lastTap<300){const [x,y]=rel(e);zoomAt(2,x,y);lastTap=0}else lastTap=now}});
+  v.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!Z.iw)return;const prev=pts.get(e.pointerId),cur=rel(e);pts.set(e.pointerId,cur);
+    if(pts.size===1){Z.x+=cur[0]-prev[0];Z.y+=cur[1]-prev[1];clampZ();applyZ()}
+    else if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+      if(last){Z.x+=mx-last.mx;Z.y+=my-last.my;zoomAt(d/last.d,mx,my)}last={d,mx,my}}});
+  const up=e=>{pts.delete(e.pointerId);last=null};
+  v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+  v.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=rel(e);zoomAt(e.deltaY<0?1.2:1/1.2,x,y)},{passive:false});
+  const ctr=()=>[v.clientWidth/2,v.clientHeight/2];
+  $('#zin').addEventListener('click',()=>zoomAt(1.6,...ctr()));
+  $('#zout').addEventListener('click',()=>zoomAt(1/1.6,...ctr()));
+  $('#zfit').addEventListener('click',fitZ);
+  $('#zfull').addEventListener('click',()=>{v.classList.toggle('full');requestAnimationFrame(fitZ)});
+  window.addEventListener('resize',()=>{if(Z.iw)fitZ()});
+}
+
 /* ---------- RUTAS ---------- */
-const VIEWS={tipos:'Tabla de tipos',pokemon:'Lista de Pokémon',movimientos:'Movimientos',naturalezas:'Naturalezas'};
+const VIEWS={tipos:'Tabla de tipos',pokemon:'Lista de Pokémon',movimientos:'Movimientos',naturalezas:'Naturalezas',mapas:'Mapas'};
 const done={};
 function route(){
   let v=location.hash.slice(1);if(!VIEWS[v])v=store.get('view','tipos');if(!VIEWS[v])v='tipos';
   store.set('view',v);
   for(const k in VIEWS)$('#v-'+k).hidden=k!==v;
-  document.querySelectorAll('nav.bottom a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
+  document.querySelectorAll('nav.drawer a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
   $('#subtitle').textContent=VIEWS[v];
-  if(!done[v]){done[v]=1;if(v==='tipos'){buildChart();renderTipos()}if(v==='pokemon')renderPokemon();if(v==='movimientos')renderMoves();if(v==='naturalezas')renderNatures()}
-  window.scrollTo(0,0);
+  if(!done[v]){done[v]=1;if(v==='tipos'){buildChart();renderTipos()}if(v==='pokemon')renderPokemon();if(v==='movimientos')renderMoves();if(v==='naturalezas')renderNatures();if(v==='mapas')initMaps()}
+  window.scrollTo(0,0);closeMenu();
 }
 window.addEventListener('hashchange',route);
 
