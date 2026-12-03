@@ -294,6 +294,31 @@ table.stt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px
 .pmon{border:0;background:var(--bg);border-radius:8px;padding:4px;display:grid;justify-items:center;font-size:12px;cursor:pointer}
 .pmon .spr{width:56px;height:56px;grid-row:auto}.pmon .spr img{width:68px;height:68px;margin:-6px}
 @media (min-width:600px){.mrow{grid-template-columns:56px minmax(0,1fr) 84px 24px 44px 44px;padding-inline:12px}}
+
+/* buscador */
+.search{position:fixed;inset:0;z-index:54;background:var(--bg);display:flex;flex-direction:column}
+.sbar{display:flex;align-items:center;gap:6px;background:var(--surface);border-bottom:1px solid var(--line);
+  padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) 8px max(6px,env(safe-area-inset-left,0px))}
+.sbar button{border:0;background:none;padding:8px;cursor:pointer;display:grid;place-items:center;color:var(--fg)}
+.sbar input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px}
+.scats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
+.scats button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.scats button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sres{flex:1;overflow-y:auto;padding:4px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-width:760px;width:100%;margin:0 auto;overscroll-behavior:contain}
+.sh{font:700 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:16px 0 8px;display:flex;justify-content:space-between}
+.sh span{font-weight:500}
+.sr{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;width:100%;border:0;background:var(--surface);border-radius:10px;padding:6px 10px;margin-bottom:5px;text-align:left;cursor:pointer}
+.sr .spr{width:48px;height:48px;grid-row:auto}.sr .spr img{width:60px;height:60px;margin:-6px}
+.sr .ico{width:48px;height:48px;display:grid;place-items:center;background:var(--bg);border-radius:8px}
+.sr .ico img{width:40px;height:40px;image-rendering:pixelated}
+.sr .st{display:grid;gap:2px;min-width:0}
+.sr .st b{font-size:15.5px}
+.sr .st>span{color:var(--muted);font-size:13px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.sr .st .sd{display:block;color:var(--fg);font-size:14px;margin-top:4px}
+.smore{border:0;background:none;color:var(--accent);font-weight:600;font-size:14px;padding:6px 0;cursor:pointer}
+.sres .mtab{margin-bottom:4px}
+.sres .mrow .ml{display:none}.sres .mrow{grid-template-columns:minmax(0,1fr) 66px 22px 32px 34px}
+.sres .mrow.mh .ml{display:none}
 </style>
 </head>
 <body>
@@ -301,6 +326,7 @@ table.stt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px
   <button type="button" class="menubtn" id="menubtn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#ffcb45"/><path d="M9 11h14M16 11v13" stroke="#1b1600" stroke-width="3.4" stroke-linecap="round"/><circle cx="23" cy="22" r="3" fill="#e2452f"/></svg>
   <h1>Tipodex<small id="subtitle">Tabla de tipos</small></h1>
+  <button type="button" class="menubtn" id="searchbtn" aria-label="Buscar Pokémon, objetos o movimientos" style="margin:0 -6px 0 auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button>
 </div></header>
 
 <main class="wrap">
@@ -421,6 +447,11 @@ table.stt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px
 </div></nav>
 
 <div class="modal" id="modal" hidden><div class="box" id="modalbox" role="dialog" aria-modal="true"></div></div>
+<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Buscar">
+  <header class="sbar"><button type="button" id="sback" aria-label="Volver"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><input id="s-q" type="search" placeholder="Buscar Pokémon, objetos, movimientos…" autocomplete="off" enterkeyhint="search"></header>
+  <div class="scats" id="s-cats"><button type="button" data-c="all">Todo</button><button type="button" data-c="pk">Pokémon</button><button type="button" data-c="it">Objetos</button><button type="button" data-c="mv">Movimientos</button></div>
+  <div class="sres" id="s-res"></div>
+</div>
 <div class="dex" id="dex" hidden role="dialog" aria-modal="true" aria-labelledby="dextitle">
   <header class="dexh"><button type="button" id="dexback" aria-label="Volver"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div id="dextitle"></div></header>
   <div class="dtabs" id="dtabs" role="tablist"></div>
@@ -618,14 +649,16 @@ function showDex(id){
     panes[4].innerHTML='<div class="wrap">'+renderEggMv(o)+'</div>';
   }).catch(()=>{if(req!==dexReq)return;for(let i=1;i<5;i++)panes[i].innerHTML='<div class="wrap"><p class="hint pad">No se pudo cargar. Comprueba la conexión (las fichas ya vistas funcionan sin conexión).</p></div>'});
 }
-function hideDex(){if(!dexOpen)return;dexOpen=false;$('#dex').hidden=true;document.body.classList.remove('dexon')}
+function hideDex(){if(!dexOpen)return;dexOpen=false;$('#dex').hidden=true;if(!srchOpen)document.body.classList.remove('dexon')}
 function openMon(id){
   if(!PK){PK={};D.pokemon.forEach(p=>PK[p.id]=p)}
   history.pushState({dex:id},'');
   showDex(id);
 }
 function closeDex(){if(history.state&&history.state.dex)history.back();else hideDex()}
-window.addEventListener('popstate',e=>{if(e.state&&e.state.dex){if(!PK){PK={};D.pokemon.forEach(p=>PK[p.id]=p)}showDex(e.state.dex)}else hideDex()});
+window.addEventListener('popstate',e=>{const st=e.state||{};if(st.dex){if(!PK){PK={};D.pokemon.forEach(p=>PK[p.id]=p)}showDex(st.dex)}else hideDex();
+  if(st.search&&!srchOpen)showSearch();else if(!st.search&&!st.dex)hideSearch()});
+if(history.state&&history.state.search)history.replaceState(null,'');
 if(history.state&&history.state.dex)history.replaceState(null,'');
 $('#dtabs').innerHTML=DEXT.map((t,i)=>'<button type="button" role="tab" aria-selected="'+(i===0)+'">'+t+'</button>').join('');
 $('#dpanes').innerHTML=DEXT.map(()=>'<div class="dpane" role="tabpanel"></div>').join('');
@@ -638,6 +671,39 @@ $('#dex').addEventListener('click',e=>{
   const pb=e.target.closest('.parbtn');if(pb){const l=pb.nextElementSibling;l.hidden=!l.hidden;pb.textContent=pb.textContent.replace(/^» (Mostrar|Ocultar)/,(_,w)=>'» '+(w==='Mostrar'?'Ocultar':'Mostrar'));return}
   const ev=e.target.closest('.evc,.pmon');if(ev&&+ev.dataset.id!==dexId){openMon(+ev.dataset.id);return}
 });
+/* ---------- BUSCADOR ---------- */
+const ISPR=k=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/'+k+'.png';
+let IT=null,srchOpen=false,srchCat=store.get('scat','all');
+function ensurePK(){if(!PK){PK={};D.pokemon.forEach(p=>PK[p.id]=p)}if(!MV){MV={};D.moves.forEach(m=>MV[m.id]=m)}}
+function rank(list,q,nameOf,max){const a=[],b=[];for(const x of list){const n=norm(nameOf(x));if(n.startsWith(q))a.push(x);else if(n.includes(q))b.push(x)}return {total:a.length+b.length,list:a.concat(b).slice(0,max)}}
+function renderSearch(){
+  const raw=$('#s-q').value.trim(),q=norm(raw);const box=$('#s-res');
+  document.querySelectorAll('#s-cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===srchCat));
+  if(!q){box.innerHTML='<p class="hint pad">Escribe el nombre de un Pokémon, un objeto o un movimiento. También puedes buscar un Pokémon por su número.</p>';return}
+  const max=srchCat==='all'?8:150;let h='';
+  if(srchCat==='all'||srchCat==='pk'){const num=/^#?\d+$/.test(raw)?+raw.replace('#',''):0;
+    const r=num?{list:D.pokemon.filter(p=>p.n===num),total:0}:rank(D.pokemon,q,p=>p.name,max);r.total=r.total||r.list.length;
+    if(r.list.length)h+='<h3 class="sh">Pokémon <span>'+r.total+'</span></h3>'+r.list.map(p=>'<button type="button" class="sr" data-k="pk" data-id="'+p.id+'"><span class="spr">'+imgTag(p.id)+'</span><span class="st"><b>'+esc(p.name)+'</b><span>#'+String(p.n).padStart(4,'0')+' '+p.t.map(pill).join(' ')+'</span></span></button>').join('')+(r.total>r.list.length&&srchCat==='all'?'<button type="button" class="smore" data-c="pk">Ver los '+r.total+' Pokémon »</button>':'')}
+  if(srchCat==='all'||srchCat==='it'){if(!IT)h+='<p class="hint">Cargando objetos…</p>';else{const r=rank(IT.items,q,i=>i[1],max);
+    if(r.list.length)h+='<h3 class="sh">Objetos <span>'+r.total+'</span></h3>'+r.list.map(i=>'<button type="button" class="sr" data-k="it"><span class="ico"><img loading="lazy" alt="" src="'+ISPR(i[2])+'" onerror="this.remove()"></span><span class="st"><b>'+esc(i[1])+'</b><span>'+esc(IT.pockets[i[3]]||'')+'</span><span class="sd" hidden>'+esc(i[4]||'Sin descripción.')+'</span></span></button>').join('')+(r.total>r.list.length&&srchCat==='all'?'<button type="button" class="smore" data-c="it">Ver los '+r.total+' objetos »</button>':'')}}
+  if(srchCat==='all'||srchCat==='mv'){const r=rank(D.moves,q,m=>m.name,max);
+    if(r.list.length)h+='<h3 class="sh">Movimientos <span>'+r.total+'</span></h3><div class="mtab">'+r.list.map(m=>mrow('',m.id)).join('')+'</div>'+(r.total>r.list.length&&srchCat==='all'?'<button type="button" class="smore" data-c="mv">Ver los '+r.total+' movimientos »</button>':'')}
+  box.innerHTML=h||'<p class="hint pad">No hay resultados para «'+esc(raw)+'».</p>';
+}
+function openSearch(){ensurePK();if(!srchOpen){history.pushState({search:1},'');showSearch()}}
+function showSearch(){srchOpen=true;$('#search').hidden=false;document.body.classList.add('dexon');closeMenu();
+  if(!IT)fetch('items.json').then(r=>r.json()).then(d=>{IT=d;if(srchOpen)renderSearch()}).catch(()=>{});
+  renderSearch();setTimeout(()=>$('#s-q').focus(),50)}
+function hideSearch(){if(!srchOpen)return;srchOpen=false;$('#search').hidden=true;if(!dexOpen)document.body.classList.remove('dexon')}
+$('#searchbtn').addEventListener('click',openSearch);
+$('#sback').addEventListener('click',()=>{if(history.state&&history.state.search)history.back();else hideSearch()});
+{let tm;$('#s-q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(renderSearch,120)})}
+$('#s-cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;srchCat=b.dataset.c;store.set('scat',srchCat);renderSearch()});
+$('#search').addEventListener('click',e=>{
+  const mo=e.target.closest('.smore');if(mo){srchCat=mo.dataset.c;store.set('scat',srchCat);renderSearch();$('#s-res').scrollTop=0;return}
+  const mr=e.target.closest('.mrow:not(.mh)');if(mr){const d=mr.querySelector('.md');d.hidden=!d.hidden;return}
+  const r=e.target.closest('.sr');if(!r)return;
+  if(r.dataset.k==='pk'){$('#s-q').blur();openMon(+r.dataset.id)}else{const d=r.querySelector('.sd');d.hidden=!d.hidden}});
 function closeSheet(){$('#sheet').hidden=true}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.close'))return closeSheet();const en=e.target.closest('.enc');if(en)openMon(+en.dataset.id)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(dexOpen){closeDex();return}closeModal();closeSheet();closeMenu();const v=$('#viewer');if(v.classList.contains('full')){v.classList.remove('full');requestAnimationFrame(fitZ)}}});
