@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tipodex</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#14161c">
+<meta name="theme-color" content="#1e1e1e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -14,7 +14,7 @@
 <style>
 /* Layout: app de una columna, cabecera fija arriba, navegación inferior; el color de cada tipo es el único acento */
 :root{
-  --bg:#14161c; --surface:#1d2029; --surface2:#262a35; --line:#323745;
+  --bg:#1e1e1e; --surface:#2a2a2a; --surface2:#353535; --line:#3a3a3a;
   --fg:#eceef3; --muted:#9aa1b2; --accent:#ffcb45; --accent-fg:#1b1600;
   --x4:#ff5a5a; --x2:#ff9b52; --x05:#5fc28b; --x025:#3fa3c9; --x0:#7a8094;
   --display:"Rubik",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -85,6 +85,32 @@ td.e0{background:var(--x0);color:#fff}
 table.chart tr.hl td,table.chart td.hl{outline:1px solid var(--accent)}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;background:var(--c)}
+
+/* pantalla principal de tipos */
+.tsel{display:grid;grid-template-columns:1fr 1fr 0.75fr;gap:6px;padding-block:10px 6px}
+.tbtn{border:0;border-radius:4px;min-height:68px;padding:8px 10px;text-align:left;font:500 19px/1.1 var(--body);color:#fff;cursor:pointer;
+  background:var(--tc,var(--surface2));text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.tbtn.none{color:var(--muted);text-shadow:none}
+.tcount{border:0;background:none;color:var(--muted);font-size:15px;line-height:1.25;cursor:pointer;text-align:center}
+.tcount b{display:block;font-weight:500;font-size:17px;color:var(--fg)}
+.tcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.tcol{display:grid;gap:3px;min-width:0}
+.thead{text-align:center;color:var(--fg);font-size:16px;padding:12px 0 6px}
+.tbar{display:flex;align-items:center;gap:10px;height:34px;padding:0 8px;border-radius:2px;color:#fff;font-size:17px;white-space:nowrap;overflow:hidden;
+  background:color-mix(in srgb,var(--tc) 82%,#fff);text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.tbar .m{min-width:26px;font-variant-numeric:tabular-nums}
+.tnone{color:var(--muted);font-size:13px;text-align:center;padding:4px 0}
+.plist{display:grid;background:#ececec;border-radius:0 0 4px 4px;overflow:hidden}
+.plist button{display:flex;align-items:center;gap:18px;border:0;border-bottom:1px solid #ddd;background:#ececec;color:#222;font-size:18px;padding:6px 14px;text-align:left;cursor:pointer}
+.plist .spr{width:64px;height:64px;grid-row:auto}
+.plist .spr img{width:72px;height:72px;margin:-4px}
+.phead{position:relative;color:#fff;font-size:24px;text-align:center;padding:22px 48px;border-radius:4px 4px 0 0;background:var(--tc);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.phead .close{position:absolute;right:10px;top:10px;background:#f4f4f4;color:#333}
+.modal{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.modal .box{width:100%;max-width:420px;max-height:80%;overflow-y:auto;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.pick{display:grid;gap:2px;background:var(--surface)}
+.pick button{border:0;height:46px;text-align:left;padding:0 14px;font-size:18px;color:#fff;cursor:pointer;background:color-mix(in srgb,var(--tc) 82%,#fff);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.pick button.none{background:var(--surface2);color:var(--fg);text-shadow:none}
 
 /* lista pokémon */
 .list{display:grid;gap:8px;padding-bottom:16px}
@@ -164,15 +190,27 @@ footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
   <div id="loading" class="loading">Cargando datos…</div>
 
   <section id="v-tipos" hidden>
-    <div class="section">
-      <h2>Calculadora defensiva</h2>
-      <p class="hint">Elige uno o dos tipos para ver qué ataques le afectan.</p>
-      <div class="typegrid" id="defpick"></div>
-      <div class="res" id="defres"></div>
+    <div class="tsel">
+      <button type="button" class="tbtn" id="t1"></button>
+      <button type="button" class="tbtn" id="t2"></button>
+      <button type="button" class="tcount" id="tcount"></button>
+    </div>
+    <div class="tcols">
+      <div class="tcol">
+        <div class="thead">¡Súper eficaz!</div><div id="c-weak"></div>
+        <div class="thead">Daño normal</div><div id="c-norm"></div>
+      </div>
+      <div class="tcol">
+        <div class="thead">Resistente a</div><div id="c-res"></div>
+        <div class="thead">Inmune a</div><div id="c-imm"></div>
+      </div>
     </div>
     <div class="section" id="offsec">
-      <h2>Ataque</h2>
-      <div class="res" id="offres"></div>
+      <h2>Como tipo de ataque</h2>
+      <div class="tcols">
+        <div class="tcol"><div class="thead">Eficaz contra</div><div id="o-2"></div></div>
+        <div class="tcol"><div class="thead">Poco eficaz contra</div><div id="o-05"></div><div class="thead">No afecta a</div><div id="o-0"></div></div>
+      </div>
     </div>
     <div class="section">
       <h2>Tabla completa</h2>
@@ -234,6 +272,7 @@ footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
   <a href="#naturalezas" data-v="naturalezas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 8v6m-3-3h6"/></svg>Naturalezas</a>
 </div></nav>
 
+<div class="modal" id="modal" hidden><div class="box" id="modalbox" role="dialog" aria-modal="true"></div></div>
 <div class="sheet" id="sheet" hidden><div class="card" id="sheetcard" role="dialog" aria-modal="true"></div></div>
 
 <script>
@@ -263,28 +302,49 @@ function weakRows(defs){
 }
 
 /* ---------- TIPOS ---------- */
-let defSel=store.get('def',[10]);
+let defSel=store.get('def',[17,6]);
+const MTX=m=>m===.25?'¼×':m===.5?'½×':m+'×';
+function bar(tid,m,star){const t=TY[tid];return '<div class="tbar" style="--tc:'+TC[t.key]+'"><span class="m">'+MTX(m)+'</span>'+esc(t.name)+(star?' **':'')+'</div>'}
+function bars(list){return list.length?list.map(([t,m])=>bar(t,m,m===4||m===.25)).join(''):'<div class="tnone">Ninguno</div>'}
+function defBuckets(defs){const w=[],n=[],r=[],i=[];for(const t of D.types){const m=mult(t.id,defs);(m>1?w:m===1?n:m===0?i:r).push([t.id,m])}
+  w.sort((a,b)=>b[1]-a[1]);r.sort((a,b)=>a[1]-b[1]);return {w,n,r,i}}
+function combo(defs){const k=defs.slice().sort().join(',');return D.pokemon.filter(p=>p.t.slice().sort().join(',')===k)}
 function renderTipos(){
-  $('#defpick').innerHTML=D.types.map(t=>'<button type="button" style="--tc:'+TC[t.key]+'" data-t="'+t.id+'" aria-pressed="'+defSel.includes(t.id)+'">'+esc(t.name)+'</button>').join('');
-  $('#defres').innerHTML=defSel.length?weakRows(defSel):'<p class="empty">Ningún tipo elegido.</p>';
-  const off=$('#offres');
-  if(defSel.length===1){
-    const a=defSel[0],g={2:[],.5:[],0:[]};
-    for(const t of D.types){const m=CH[a-1][t.id-1]/2;if(g[m])g[m].push(t.id)}
-    const lab={2:'Es eficaz contra',.5:'Poco eficaz contra',0:'No afecta a'};
-    off.innerHTML=[2,.5,0].map(m=>'<div class="resrow"><div class="mult" style="color:'+MCOL(m)+'">'+MLAB(m)+'</div><div><div class="hint" style="margin-bottom:4px">'+lab[m]+'</div><div class="pills">'+(g[m].length?g[m].map(pill).join(''):'<span class="empty">Ninguno</span>')+'</div></div></div>').join('');
-    $('#offsec').hidden=false;
-  } else $('#offsec').hidden=true;
+  const [a,b]=defSel;
+  const tb=(el,id,ph)=>{if(id){el.style.setProperty('--tc',TC[TY[id].key]);el.className='tbtn';el.textContent=TY[id].name+' »'}else{el.style.removeProperty('--tc');el.className='tbtn none';el.textContent=ph}};
+  tb($('#t1'),a,'Elige tipo »');tb($('#t2'),b,'Ninguno »');
+  const ps=defSel.length?combo(defSel):[];
+  $('#tcount').innerHTML='<b>'+ps.length+'</b>Pokémon';
+  const g=defSel.length?defBuckets(defSel):{w:[],n:[],r:[],i:[]};
+  $('#c-weak').innerHTML=bars(g.w);$('#c-norm').innerHTML=bars(g.n);$('#c-res').innerHTML=bars(g.r);$('#c-imm').innerHTML=bars(g.i);
+  if(defSel.length===1){const o={2:[],.5:[],0:[]};for(const t of D.types){const m=CH[a-1][t.id-1]/2;if(o[m])o[m].push([t.id,m])}
+    $('#o-2').innerHTML=bars(o[2]);$('#o-05').innerHTML=bars(o[.5]);$('#o-0').innerHTML=bars(o[0]);$('#offsec').hidden=false}
+  else $('#offsec').hidden=true;
 }
+function openModal(html){$('#modalbox').innerHTML=html;$('#modal').hidden=false}
+function closeModal(){$('#modal').hidden=true}
+function openPicker(slot){
+  const opts=(slot===1?'<button type="button" class="none" data-t="0">Ninguno</button>':'')+D.types.map(t=>'<button type="button" style="--tc:'+TC[t.key]+'" data-t="'+t.id+'">'+esc(t.name)+' »</button>').join('');
+  openModal('<div class="pick" data-slot="'+slot+'">'+opts+'</div>');
+}
+$('#t1').addEventListener('click',()=>openPicker(0));
+$('#t2').addEventListener('click',()=>openPicker(1));
+$('#tcount').addEventListener('click',()=>{if(!defSel.length)return;const ps=combo(defSel);
+  openModal('<div class="phead" style="--tc:'+TC[TY[defSel[0]].key]+'">'+defSel.map(t=>esc(TY[t].name)).join('/')+'<button class="close" type="button" aria-label="Cerrar">×</button></div><div class="plist">'+
+    (ps.length?ps.map(p=>'<button type="button" data-id="'+p.id+'"><span class="spr">'+imgTag(p.id)+'</span>'+esc(p.name)+'</button>').join(''):'<p style="padding:16px;margin:0">Ningún Pokémon tiene esta combinación.</p>')+'</div>')});
+$('#modal').addEventListener('click',e=>{
+  if(e.target.id==='modal'||e.target.closest('.close'))return closeModal();
+  const pk=e.target.closest('.pick button');
+  if(pk){const slot=+pk.closest('.pick').dataset.slot,id=+pk.dataset.t;let [a,b]=defSel;
+    if(slot===0){a=id;if(b===a)b=undefined}else{b=id||undefined;if(b===a)b=undefined}
+    defSel=[a,b].filter(Boolean);store.set('def',defSel);closeModal();renderTipos();return}
+  const pb=e.target.closest('.plist button');if(pb){closeModal();openMon(+pb.dataset.id)}});
 function buildChart(){
   const ab=t=>t.name.slice(0,3).toUpperCase();
   let h='<thead><tr><th></th>'+D.types.map(t=>'<th><span class="ab" style="--tc:'+TC[t.key]+'" title="'+esc(t.name)+'">'+esc(ab(t))+'</span></th>').join('')+'</tr></thead><tbody>';
   D.types.forEach((a,i)=>{h+='<tr><th><span class="ab" style="--tc:'+TC[a.key]+'" title="'+esc(a.name)+'">'+esc(ab(a))+'</span></th>'+CH[i].map((v,j)=>'<td class="e'+v+'" data-r="'+i+'" data-c="'+j+'">'+(v===4?'2':v===1?'½':v===0?'0':'')+'</td>').join('')+'</tr>'});
   $('#chart').innerHTML=h+'</tbody>';
 }
-$('#defpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=+b.dataset.t;
-  if(defSel.includes(id))defSel=defSel.filter(x=>x!==id);else{defSel.push(id);if(defSel.length>2)defSel.shift()}
-  store.set('def',defSel);renderTipos()});
 $('#chart').addEventListener('click',e=>{const td=e.target.closest('td');document.querySelectorAll('#chart .hl').forEach(x=>x.classList.remove('hl'));if(!td)return;
   const r=td.dataset.r,c=td.dataset.c;document.querySelectorAll('#chart td').forEach(x=>{if(x.dataset.r===r||x.dataset.c===c)x.classList.add('hl')})});
 
@@ -325,12 +385,12 @@ function openMon(id){
     '<div class="section" style="padding:0"><h2>Habilidades</h2><div class="abil">'+p.ab.map(([n,h])=>'<span class="'+(h?'h':'')+'">'+esc(n)+(h?' · oculta':'')+'</span>').join('')+'</div></div>'+
     '<div class="section" style="padding:0"><h2>Estadísticas base</h2><div class="bars">'+p.s.map((v,i)=>'<div class="bar"><span class="lab">'+STATL[i]+'</span><span class="v">'+v+'</span><span class="t"><i style="width:'+Math.min(100,v/255*100)+'%;--bc:'+STATC[i]+'"></i></span></div>').join('')+
     '<div class="bar"><span class="lab">Total</span><span class="v">'+p.tot+'</span><span></span></div></div></div>'+
-    '<div class="section" style="padding:0"><h2>Debilidades y resistencias</h2><div class="res">'+weakRows(p.t)+'</div></div>';
+    '<div class="section" style="padding:0"><h2>Debilidades y resistencias</h2>'+(g=>'<div class="tcols"><div class="tcol"><div class="thead">¡Súper eficaz!</div>'+bars(g.w)+'<div class="thead">Daño normal</div>'+bars(g.n)+'</div><div class="tcol"><div class="thead">Resistente a</div>'+bars(g.r)+'<div class="thead">Inmune a</div>'+bars(g.i)+'</div></div>')(defBuckets(p.t))+'</div>';
   $('#sheet').hidden=false;c.scrollTop=0;c.querySelector('.close').focus();
 }
 function closeSheet(){$('#sheet').hidden=true}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.close'))closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeSheet()}});
 
 /* ---------- MOVIMIENTOS ---------- */
 const MS=store.get('mf',{q:'',t:'',c:'',s:'p',d:-1});
