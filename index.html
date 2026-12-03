@@ -261,14 +261,22 @@ table.stt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px
 .gsel select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--fg)}
 .dloc{background:var(--surface);border-radius:8px;padding:9px 12px;margin-bottom:6px;font-size:14px}
 .dloc b{display:block;font-size:13px;color:color-mix(in srgb,var(--tc) 70%,#000);margin-bottom:2px}
-.evos{display:grid;gap:4px;padding-top:14px}
-.evo{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;border:0;width:100%;text-align:left;cursor:pointer;border-radius:12px;padding:8px 10px;
-  background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 30%,var(--surface)) 0%,var(--surface) 70%)}
-.evo .spr{width:72px;height:72px;grid-row:auto}.evo .spr img{width:88px;height:88px;margin:-8px}
-.evo .nm{font:700 17px/1.2 var(--display)}.evo .num{color:var(--muted);font-size:12px}
-.evo .pills{display:flex;gap:4px;margin:4px 0 6px}
-.evm{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--fg);font-weight:600;font-size:14px;padding:6px 8px;text-align:center}
-.evm svg{flex:none;color:var(--muted)}
+.evos{padding-top:12px;display:grid;gap:18px}
+.eleg{display:flex;justify-content:center;border-radius:4px;overflow:hidden;width:max-content;max-width:100%;margin:0 auto}
+.eleg span{background:var(--bc);color:#fff;font:600 11.5px/1 var(--body);padding:6px 5px;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.erow2{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 6px}
+.evc{flex:0 1 calc((100% - 12px)/3);min-width:104px;max-width:170px;border:0;background:none;padding:6px 2px;border-radius:10px;cursor:pointer;display:grid;justify-items:center;gap:4px;color:var(--fg)}
+.evc.cur{background:color-mix(in srgb,var(--tc) 14%,transparent)}
+.evc .en{font-size:14.5px;line-height:1.2;text-align:center;min-height:1.2em}
+.evc .eb{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;width:100%}
+.evc .ei{display:grid;justify-items:center;gap:4px;min-width:0}
+.evc .ei img{width:100%;max-width:96px;aspect-ratio:1;object-fit:contain}
+.evc .et{display:flex;width:100%;max-width:96px;border-radius:3px;overflow:hidden}
+.evc .et i{flex:1;font:600 10.5px/1 var(--body);font-style:normal;color:#fff;background:color-mix(in srgb,var(--tc) 85%,#fff);padding:4px 1px;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.35);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evc .es{display:grid;font:600 12.5px/1.45 var(--body);font-variant-numeric:tabular-nums;text-align:right}
+.evc .es b{font-weight:600}
+.evc .es b:last-child{color:var(--muted)!important}
+.evc .eh{font-size:13px;line-height:1.3;text-align:center;color:var(--fg)}
 .vgn{color:var(--muted);font-size:12.5px;margin:12px 0 6px}
 .mtab{background:var(--surface);border-radius:8px;overflow:hidden}
 .mrow{display:grid;grid-template-columns:44px minmax(0,1fr) 66px 22px 32px 34px;gap:6px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:9px 8px;font-size:14.5px;cursor:pointer;font-variant-numeric:tabular-nums}
@@ -562,13 +570,19 @@ function renderDesc(p,o){
 }
 function renderLocsDex(o){const s=$('#dgen');if(!s)return;const g=+s.value;
   $('#dlocs').innerHTML=o.loc.filter(l=>l[0]===g).map(l=>'<div class="dloc"><b>'+esc(l[1])+'</b><span>'+l[2].map(esc).join(', ')+'</span></div>').join('')}
+function evoCard(id,how,cur){const p=PK[id];if(!p)return '';
+  return '<button type="button" class="evc'+(id===cur?' cur':'')+'" data-id="'+id+'"><span class="en">'+esc(p.name)+'</span><span class="eb"><span class="ei"><img loading="lazy" alt="" src="'+ART(id)+'" onerror="this.onerror=null;this.src=\''+SPR(id)+'\'"><span class="et">'+p.t.map(t=>'<i style="--tc:'+TC[TY[t].key]+'">'+esc(p.t.length>1?TY[t].name.slice(0,4):TY[t].name)+'</i>').join('')+'</span></span>'+
+    '<span class="es">'+p.s.concat([p.tot]).map((v,i)=>'<b style="color:'+(i<6?STATC[i]:'var(--muted)')+'">'+v+'</b>').join('')+'</span></span>'+(how?'<span class="eh">'+esc(how)+'</span>':'')+'</button>'}
 function renderEvo(o){
   if(!o.evo.length)return '<p class="hint pad">Este Pokémon no evoluciona.</p>';
-  let h='',prev=0;
-  for(const [id,from,how] of o.evo){
-    if(from){h+='<div class="evm"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>'+(from!==prev&&PK[from]?'De '+esc(PK[from].name)+': ':'')+esc(how||'Especial')+'</div>'}
-    h+=monCard(id);prev=id}
-  return '<div class="evos">'+h+'</div>';
+  const dep={},rows=[];
+  for(const [id,from,how,mega] of o.evo){const d=from?(mega?dep[from]:dep[from]+1):0;dep[id]=d;(rows[d]=rows[d]||[]).push([id,from,how,mega])}
+  const leg='<div class="eleg">'+STATH.map((s,i)=>'<span style="--bc:'+STATC[i]+'">'+s+'</span>').join('')+'<span style="--bc:#8a8580">TOTAL</span></div>';
+  return '<div class="evos">'+leg+rows.map((r,d)=>{const multi=d>0&&rows[d-1].filter(x=>!x[3]).length>1;
+    const card=([id,from,how,mega])=>evoCard(id,(multi&&!mega&&PK[from]?'De '+PK[from].name+': ':'')+(how||(from?'Especial':'')),dexId);
+    const groups=[];for(const x of r){if(x[3]&&groups.length)groups[groups.length-1].push(x);else groups.push([x])}
+    if(groups.some(g=>g.length>1))return groups.map(g=>'<div class="erow2">'+g.map(card).join('')+'</div>').join('');
+    return '<div class="erow2">'+r.map(card).join('')+'</div>'}).join('')+'</div>';
 }
 function vgNote(o){return o.vg?'<p class="vgn">Datos de Pokémon '+esc(o.vg)+'</p>':''}
 function renderLearn(o){if(!o.lv||!o.lv.length)return '<p class="hint pad">Sin datos de movimientos.</p>';
@@ -622,7 +636,7 @@ $('#dexback').addEventListener('click',closeDex);
 $('#dex').addEventListener('click',e=>{
   const mr=e.target.closest('.mrow:not(.mh)');if(mr){const d=mr.querySelector('.md');d.hidden=!d.hidden;return}
   const pb=e.target.closest('.parbtn');if(pb){const l=pb.nextElementSibling;l.hidden=!l.hidden;pb.textContent=pb.textContent.replace(/^» (Mostrar|Ocultar)/,(_,w)=>'» '+(w==='Mostrar'?'Ocultar':'Mostrar'));return}
-  const ev=e.target.closest('.evo,.pmon');if(ev&&+ev.dataset.id!==dexId){openMon(+ev.dataset.id);return}
+  const ev=e.target.closest('.evc,.pmon');if(ev&&+ev.dataset.id!==dexId){openMon(+ev.dataset.id);return}
 });
 function closeSheet(){$('#sheet').hidden=true}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.close'))return closeSheet();const en=e.target.closest('.enc');if(en)openMon(+en.dataset.id)});

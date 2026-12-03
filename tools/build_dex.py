@@ -158,7 +158,8 @@ def evo_text(r):
 def evo_method(sid):
     rs = evo.get(sid, [])
     out = []
-    for r in sorted(rs, key=lambda r: -int(r['version_group_id'] or 0)):
+    top = max((int(r['version_group_id'] or 0) for r in rs), default=0)
+    for r in [r for r in rs if int(r['version_group_id'] or 0) == top]:
         t = evo_text(r)
         if t not in out:
             out.append(t)
@@ -170,14 +171,40 @@ for s in species.values():
     chain_members[s['evolution_chain_id']].append(s['id'])
 
 
+ITEMS_ID = {v: k for k, v in itemid.items()}
+MEGA_ITEMS = [i for i in itemid.values() if re.search(r'ite(-[xyz])?$', i) and i not in ('meteorite', 'eviolite', 'black-augurite')]
+in_app = {str(p['id']) for p in D['pokemon']}
+megas = defaultdict(list)
+for r in pokemon.values():
+    m = re.match(r'(.+?)-mega(?:-([xyz]))?$', r['identifier'])
+    if not m or r['id'] not in in_app:
+        continue
+    base, suf = m.group(1), m.group(2)
+    best, bl = None, 3
+    for it in MEGA_ITEMS:
+        isuf = re.search(r'-([xyz])$', it)
+        if (isuf.group(1) if isuf else None) != suf:
+            continue
+        n = 0
+        b2 = base.split('-')[0]
+        while n < min(len(it), len(b2)) and it[n] == b2[n]:
+            n += 1
+        if n > bl:
+            best, bl = it, n
+    how = item.get(ITEMS_ID[best], 'Megapiedra') if best else ('Ascenso Dragón' if base == 'rayquaza' else 'Megaevolución')
+    megas[r['species_id']].append([int(r['id']), how])
+
+
 def chain(sid):
     mem = chain_members[species[sid]['evolution_chain_id']]
-    if len(mem) < 2:
+    if len(mem) < 2 and not megas.get(mem[0]):
         return []
     out = []
     for m in sorted(mem, key=lambda x: int(species[x]['order'] or 0)):
         fr = species[m]['evolves_from_species_id']
         out.append([int(default_of[m]), int(default_of[fr]) if fr else 0, evo_method(m) if fr else ''])
+        for mid, how in megas.get(m, []):
+            out.append([mid, int(default_of[m]), how, 1])
     return out
 
 
