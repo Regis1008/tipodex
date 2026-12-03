@@ -215,7 +215,7 @@ footer.note{color:var(--muted);font-size:12px;padding-block:8px 20px}
 @media (prefers-reduced-motion:no-preference){.sheet .card{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
 
 /* ficha Pokédex a pantalla completa */
-.dex{position:fixed;inset:0;z-index:55;background:var(--bg);display:flex;flex-direction:column}
+.dex{position:fixed;inset:0;z-index:58;background:var(--bg);display:flex;flex-direction:column}
 body.dexon{overflow:hidden}
 .dexh{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--tc) 88%,#000);color:#fff;
   padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px,env(safe-area-inset-right,0px)) 8px max(6px,env(safe-area-inset-left,0px))}
@@ -321,6 +321,87 @@ table.stt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px
 .sres .mtab{margin-bottom:4px}
 .sres .mrow .ml{display:none}.sres .mrow{grid-template-columns:minmax(0,1fr) 66px 22px 32px 34px}
 .sres .mrow.mh .ml{display:none}
+
+/* equipos */
+.tml button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tml .new{border-style:dashed;color:var(--muted)}
+.tmhead{display:flex;gap:6px;align-items:center;padding-bottom:10px}
+.tmhead input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:600}
+.tbtn2{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tbtn2.danger{color:var(--x4)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:640px){.slots{grid-template-columns:repeat(3,1fr)}}
+.slot{display:grid;gap:5px;align-content:start;border:0;border-radius:12px;padding:8px;text-align:left;cursor:pointer;min-width:0;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 30%,var(--surface)) 0%,var(--surface) 65%)}
+.slot.empty{place-content:center;justify-items:center;min-height:150px;background:var(--surface);border:2px dashed var(--line);color:var(--muted);font-weight:600;font-size:14px}
+.slot.empty span{font-size:30px;line-height:1}
+.slot .sh1{display:grid;grid-template-columns:48px 1fr;gap:6px;align-items:center;min-width:0}
+.slot .spr{width:48px;height:48px;grid-row:auto}.slot .spr img{width:60px;height:60px;margin:-6px}
+.slot b{display:block;font:700 14.5px/1.2 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot .pills{display:flex;gap:3px;margin-top:3px}.slot .pill{font-size:10px;padding:1px 5px}
+.slot .sinfo{display:grid;gap:1px;font-size:12px;color:var(--muted);min-width:0}
+.slot .sinfo>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot .it{display:flex;align-items:center;gap:3px;color:var(--fg)}.slot .it img{width:22px;height:22px;margin:-3px 0;image-rendering:pixelated}
+.smv{display:grid;gap:2px}
+.smv i{font-style:normal;font-size:12px;font-weight:600;padding:2px 6px;border-radius:4px;color:#fff;background:color-mix(in srgb,var(--tc) 85%,#fff);text-shadow:0 1px 1px rgba(0,0,0,.3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.smv i.no{background:var(--surface2);color:var(--muted);text-shadow:none}
+.mx{overflow-x:auto;background:var(--surface);border-radius:8px}
+table.dm{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.dm th,.dm td{padding:2px;text-align:center}
+.dm thead .spr{width:34px;height:34px;margin:0 auto;grid-row:auto}.dm thead .spr img{width:44px;height:44px;margin:-5px}
+.dm tbody th{text-align:left;width:76px}.dm tbody th .pill{width:72px;justify-content:center;font-size:11px}
+.dm td{height:26px;min-width:30px;font-weight:700;border-left:1px solid var(--line)}
+.dm td.m4,.dm td.m2{background:color-mix(in srgb,var(--x4) 75%,#fff);color:#fff}
+.dm td.m1_25{background:color-mix(in srgb,var(--x2) 45%,#fff)}
+.dm td.m0_5,.dm td.m0_25{background:color-mix(in srgb,var(--x05) 65%,#fff);color:#fff}
+.dm td.m0{background:var(--x0);color:#fff}
+.dm td.cnt{border-left:2px solid var(--line);min-width:34px}.dm th.cnt{font-size:10.5px;color:var(--muted)}
+.dm td.w{color:var(--x4)}.dm td.r{color:var(--x05)}
+.dm tr.bad th .pill{outline:2px solid var(--x4);outline-offset:1px}
+.dm tr.bad td.w,.dm tr.meh td.w{background:color-mix(in srgb,var(--x4) 14%,transparent)}
+.cov{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+@media (min-width:520px){.cov{grid-template-columns:repeat(6,1fr)}}
+.cov span{display:flex;align-items:center;justify-content:space-between;border-radius:6px;overflow:hidden;background:var(--surface);font-size:12.5px}
+.cov i{font-style:normal;color:#fff;background:var(--tc);padding:5px 6px;flex:1;text-shadow:0 1px 1px rgba(0,0,0,.35);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cov b{width:34px;text-align:center}
+.cov .c2 b{color:var(--x05)}.cov .c1 b{color:var(--muted)}.cov .ch b{color:var(--x2)}.cov .c0 b{color:var(--x4)}
+.cov .c1 i,.cov .ch i,.cov .c0 i{opacity:.55}
+.wl{margin:0 0 8px;padding:10px 12px 10px 30px;border-radius:8px;font-size:14px;display:grid;gap:5px}
+.wl.bad{background:color-mix(in srgb,var(--x4) 10%,var(--surface))}.wl.bad li::marker{content:"⚠  ";color:var(--x4)}
+.wl.good{background:color-mix(in srgb,var(--x05) 12%,var(--surface))}.wl.good li::marker{content:"✓  ";color:var(--x05)}
+.rl{display:grid;grid-template-columns:40px 1fr;gap:2px 8px;align-items:center;background:var(--surface);border-radius:8px;padding:4px 10px;margin-bottom:5px}
+.rl .spr{width:40px;height:40px;grid-row:span 2}.rl .spr img{width:50px;height:50px;margin:-5px}
+.rl b{font-size:14px}
+.rp{display:flex;flex-wrap:wrap;gap:4px}
+.rp i{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--surface2)}
+.rp .tank{background:#dbe7f7;color:#1d4f91}.rp .atk{background:#fbe1d6;color:#9a3412}.rp .fast{background:#fdf1c7;color:#8a6100}.rp .slow{background:#e5e7eb;color:#4b5563}.rp .sup{background:#e3f4e6;color:#1d6b35}
+.tedit,.tpick{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column}
+.tedit{z-index:56}.tpick{z-index:57}
+.dtt{font:600 19px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tebody{flex:1;overflow-y:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+.tetop{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;padding-top:14px}
+.tetop .spr{width:72px;height:72px;grid-row:auto}.tetop .spr img{width:90px;height:90px;margin:-9px}
+.tetop .pills{display:flex;gap:4px}
+.abs{display:flex;flex-wrap:wrap;gap:6px}
+.abs button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+.abs button em{font-style:normal;color:var(--muted);font-size:12px}
+.abs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}.abs button[aria-pressed="true"] em{color:inherit}
+.pickrow{display:flex;gap:6px;align-items:stretch}
+.pickrow .pk{flex:1;min-width:0;display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 10px;text-align:left;cursor:pointer;font-size:14.5px;color:var(--muted)}
+.pickrow .pk img{width:36px;height:36px;image-rendering:pixelated}
+.pickrow .pk b{display:block;color:var(--fg)}.pickrow .pk small{display:block;font-size:12.5px}
+.pickrow .x{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:40px;font-size:20px;cursor:pointer;color:var(--muted)}
+.mtab .pickrow{padding:4px}.mtab .pickrow .pk{border:0;background:none;padding:6px}
+.mtab .pickrow .x{border:0;background:none}
+.mtab .pickrow+.pickrow{border-top:1px solid var(--line)}
+.mvn{display:grid;grid-template-columns:minmax(0,1fr) 66px 22px 32px;gap:6px;align-items:center;width:100%;color:var(--fg)}
+.mvn b{font-weight:600}.mvn .mp{text-align:right;font-variant-numeric:tabular-nums}
+.sel{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px}
+.tefoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tefoot .tbtn2{flex:1}
+.tpt{flex:1;display:grid;gap:2px;min-width:0}.tpt small{color:var(--muted);font-size:12px;padding-left:2px}
+.tpt input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;font-size:16px;width:100%}
+.sr .sd2{display:block;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#tp-list .mrow{background:none}
 </style>
 </head>
 <body>
@@ -417,6 +498,14 @@ table.stt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px
     <div class="list" id="e-list"></div>
   </section>
 
+  <section id="v-equipos" hidden>
+    <div class="regions tml" id="tm-list"></div>
+    <div class="tmhead"><input id="tm-name" type="text" maxlength="40" placeholder="Nombre del equipo" aria-label="Nombre del equipo"><button type="button" class="tbtn2" id="tm-dup">Duplicar</button><button type="button" class="tbtn2 danger" id="tm-del">Borrar</button></div>
+    <div class="slots" id="tm-slots"></div>
+    <div id="tm-an"></div>
+    <p class="hint" style="padding:14px 0 24px">Los equipos se guardan en este móvil.</p>
+  </section>
+
   <section id="v-mapas" hidden>
     <div class="regions" id="regions" role="tablist" aria-label="Regiones"></div>
     <div class="viewer" id="viewer">
@@ -442,6 +531,7 @@ table.stt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px
 <nav class="drawer" id="drawer" aria-label="Secciones"><div class="dh">Tipodex</div><div class="in">
   <a href="#tipos" data-v="tipos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Tipos</a>
   <a href="#pokemon" data-v="pokemon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="3"/></svg>Pokémon</a>
+  <a href="#equipos" data-v="equipos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M2.5 19c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5M13.8 14.6c.8-.4 1.7-.6 2.7-.6 2.4 0 4.3 1.4 5 4.5"/></svg>Equipos</a>
   <a href="#movimientos" data-v="movimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Movimientos</a>
   <a href="#naturalezas" data-v="naturalezas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 8v6m-3-3h6"/></svg>Naturalezas</a>
   <a href="#huevos" data-v="huevos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3.6 0 7 5.4 7 10a7 7 0 0 1-14 0c0-4.6 3.4-10 7-10z"/></svg>Grupos Huevo</a>
@@ -449,6 +539,14 @@ table.stt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px
 </div></nav>
 
 <div class="modal" id="modal" hidden><div class="box" id="modalbox" role="dialog" aria-modal="true"></div></div>
+<div class="tedit" id="tedit" hidden role="dialog" aria-modal="true" aria-labelledby="te-title">
+  <header class="dexh"><button type="button" id="te-back" aria-label="Volver"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div id="te-title" class="dtt"></div></header>
+  <div class="tebody" id="te-body"></div>
+</div>
+<div class="tpick" id="tpick" hidden role="dialog" aria-modal="true" aria-labelledby="tp-title">
+  <header class="sbar"><button type="button" id="tp-back" aria-label="Volver"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="tpt"><small id="tp-title"></small><input id="tp-q" type="search" autocomplete="off" enterkeyhint="search"></div></header>
+  <div class="sres" id="tp-list"></div>
+</div>
 <div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Buscar">
   <header class="sbar"><button type="button" id="sback" aria-label="Volver"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><input id="s-q" type="search" placeholder="Buscar Pokémon, objetos, movimientos…" autocomplete="off" enterkeyhint="search"></header>
   <div class="scats" id="s-cats"><button type="button" data-c="all">Todo</button><button type="button" data-c="pk">Pokémon</button><button type="button" data-c="it">Objetos</button><button type="button" data-c="mv">Movimientos</button></div>
@@ -654,7 +752,7 @@ function showDex(id){
     panes[4].innerHTML='<div class="wrap">'+renderEggMv(o)+'</div>';
   }).catch(()=>{if(req!==dexReq)return;for(let i=1;i<5;i++)panes[i].innerHTML='<div class="wrap"><p class="hint pad">No se pudo cargar. Comprueba la conexión (las fichas ya vistas funcionan sin conexión).</p></div>'});
 }
-function hideDex(){if(!dexOpen)return;dexOpen=false;$('#dex').hidden=true;if(!srchOpen)document.body.classList.remove('dexon')}
+function hideDex(){if(!dexOpen)return;dexOpen=false;$('#dex').hidden=true;unlock()}
 function openMon(id){
   if(!PK){PK={};D.pokemon.forEach(p=>PK[p.id]=p)}
   history.pushState({dex:id},'');
@@ -701,7 +799,7 @@ function openSearch(){ensurePK();if(!srchOpen){history.pushState({search:1},'');
 function showSearch(){srchOpen=true;$('#search').hidden=false;document.body.classList.add('dexon');closeMenu();
   if(!IT)fetch('items.json').then(r=>r.json()).then(d=>{IT=d;if(srchOpen)renderSearch()}).catch(()=>{});
   renderSearch();setTimeout(()=>$('#s-q').focus(),50)}
-function hideSearch(){if(!srchOpen)return;srchOpen=false;$('#search').hidden=true;if(!dexOpen)document.body.classList.remove('dexon')}
+function hideSearch(){if(!srchOpen)return;srchOpen=false;$('#search').hidden=true;unlock()}
 $('#searchbtn').addEventListener('click',openSearch);
 $('#sback').addEventListener('click',()=>{if(history.state&&history.state.search)history.back();else hideSearch()});
 {let tm;$('#s-q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(renderSearch,120)})}
@@ -711,6 +809,173 @@ $('#search').addEventListener('click',e=>{
   const mr=e.target.closest('.mrow:not(.mh)');if(mr){const d=mr.querySelector('.md');d.hidden=!d.hidden;return}
   const r=e.target.closest('.sr');if(!r)return;
   if(r.dataset.k==='pk'){$('#s-q').blur();openMon(+r.dataset.id)}else{const d=r.querySelector('.sd');d.hidden=!d.hidden}});
+/* ---------- CAPAS CON BOTÓN ATRÁS ---------- */
+const OV=[];
+function unlock(){if(!dexOpen&&!srchOpen&&!OV.length)document.body.classList.remove('dexon')}
+function ovOpen(el,onClose){history.pushState({ov:OV.length+1},'');OV.push({el,onClose});el.hidden=false;document.body.classList.add('dexon')}
+function ovPop(d){const cb=[];while(OV.length>d){const o=OV.pop();o.el.hidden=true;if(o.onClose)cb.push(o.onClose)}unlock();cb.forEach(f=>f())}
+window.addEventListener('popstate',e=>ovPop((e.state&&e.state.ov)||0));
+
+/* ---------- EQUIPOS ---------- */
+const NSTAT=['','ATQ','DEF','AES','DES','VEL'];
+const DEFAB={'Levitación':{5:0},'Absorbe Agua':{11:0},'Colector':{11:0},'Absorbe Electricidad':{13:0},'Electromotor':{13:0},'Pararrayos':{13:0},
+  'Absorbe Fuego':{10:0},'Cuerpo Horneado':{10:0},'Herbívoro':{12:0},'Geofagia':{5:0},'Piel Seca':{11:0,10:1.25},'Sebo':{10:.5,15:.5},
+  'Ignífugo':{10:.5},'Sal Purificadora':{8:.5},'Pompa':{10:.5}};
+const PRIO_OK=m=>m.pr>0&&m.c!==1;
+let TEAMS=store.get('teams',null);if(!Array.isArray(TEAMS)||!TEAMS.length)TEAMS=[{name:'Equipo 1',m:[null,null,null,null,null,null]}];
+let tCur=Math.min(store.get('tcur',0),TEAMS.length-1),tSlot=0,delArm=false;
+const saveT=()=>{store.set('teams',TEAMS);store.set('tcur',tCur)};
+const team=()=>TEAMS[tCur];
+const natTxt=n=>n.up===n.down?n.name+' (neutra)':n.name+' (+'+NSTAT[n.up]+' −'+NSTAT[n.down]+')';
+const NAT=id=>D.natures.find(n=>n.id===id);
+const ITM=id=>IT&&IT.items.find(i=>i[0]===id);
+function loadItems(cb){if(IT)return cb&&cb();fetch('items.json').then(r=>r.json()).then(d=>{IT=d;cb&&cb()}).catch(()=>{})}
+function abOf(s){const p=PK[s.id];return p&&p.ab[s.ab||0]?p.ab[s.ab||0][0]:''}
+function defMult(atk,s){const p=PK[s.id];let m=mult(atk,p.t);const a=DEFAB[abOf(s)];if(a&&a[atk]!=null)m=a[atk]===0?0:m*a[atk];return m}
+function natMod(s,i){const n=s.nat&&NAT(s.nat);if(!n||n.up===n.down)return 0;return n.up===i?1:n.down===i?-1:0}
+
+function renderTeams(){
+  ensurePK();const T=team();
+  $('#tm-list').innerHTML=TEAMS.map((t,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===tCur)+'">'+esc(t.name||'Equipo')+'</button>').join('')+'<button type="button" class="new" id="tm-new">+ Nuevo</button>';
+  $('#tm-name').value=T.name||'';delArm=false;$('#tm-del').textContent='Borrar';
+  $('#tm-slots').innerHTML=T.m.map((s,i)=>{
+    if(!s||!PK[s.id])return '<button type="button" class="slot empty" data-s="'+i+'"><span>+</span>Añadir Pokémon</button>';
+    const p=PK[s.id],it=s.item&&ITM(s.item);
+    return '<button type="button" class="slot" data-s="'+i+'" style="--tc:'+TC[TY[p.t[0]].key]+'"><span class="sh1"><span class="spr">'+imgTag(p.id)+'</span><span><b>'+esc(p.name)+'</b><span class="pills">'+p.t.map(pill).join('')+'</span></span></span>'+
+      '<span class="sinfo">'+(it?'<span class="it"><img alt="" src="'+ISPR(it[2])+'" onerror="this.remove()">'+esc(it[1])+'</span>':s.item?'<span class="it">Objeto</span>':'')+'<span>'+esc(abOf(s))+'</span></span>'+
+      '<span class="smv">'+[0,1,2,3].map(k=>{const m=s.mv&&MV[s.mv[k]];return m?'<i style="--tc:'+TC[TY[m.t].key]+'">'+esc(m.name)+'</i>':'<i class="no">—</i>'}).join('')+'</span></button>'}).join('');
+  renderAnalysis();
+}
+function renderAnalysis(){
+  const S=team().m.filter(s=>s&&PK[s.id]);const box=$('#tm-an');
+  if(!S.length){box.innerHTML='<p class="hint pad">Añade Pokémon para ver el análisis del equipo: debilidades, cobertura, estadísticas medias y roles.</p>';return}
+  let h='';const warn=[],good=[];
+  // --- defensa ---
+  const rows=D.types.map(t=>{const ms=S.map(s=>defMult(t.id,s));const w=ms.filter(m=>m>1).length,r=ms.filter(m=>m<1&&m>0).length,z=ms.filter(m=>m===0).length;return {t,ms,w,r,z}});
+  h+='<section class="dsec"><h3>Debilidades del equipo</h3><div class="mx"><table class="dm"><thead><tr><th></th>'+S.map(s=>'<th><span class="spr">'+imgTag(s.id)+'</span></th>').join('')+'<th class="cnt">Déb.</th><th class="cnt">Res.</th></tr></thead><tbody>'+
+    rows.map(r=>'<tr class="'+(r.w>=3&&r.r+r.z<=1?'bad':r.w>r.r+r.z?'meh':'')+'"><th><span class="pill" style="--tc:'+TC[r.t.key]+'">'+esc(r.t.name)+'</span></th>'+r.ms.map(m=>'<td class="m'+String(m).replace('.','_')+'">'+(m===1?'':MTX(m))+'</td>').join('')+
+      '<td class="cnt w">'+(r.w||'')+'</td><td class="cnt r">'+((r.r+r.z)||'')+'</td></tr>').join('')+'</tbody></table></div><p class="hint">Rojo: le hace daño súper eficaz. Verde: lo resiste. Se tienen en cuenta habilidades como Levitación o Absorbe Agua.</p></section>';
+  for(const r of rows){
+    if(r.w>=3&&r.r+r.z<=1)warn.push('<b>Muy débil a '+esc(r.t.name)+'</b>: '+r.w+' Pokémon reciben daño súper eficaz y '+(r.r+r.z?'solo uno lo resiste':'nadie lo resiste')+'.');
+    else if(r.w>=2&&r.w>r.r+r.z)warn.push('Cojea contra <b>'+esc(r.t.name)+'</b>: '+r.w+' débiles y '+(r.r+r.z)+' que lo resisten.');
+  }
+  const safe=rows.filter(r=>r.w===0).length;if(safe>=12)good.push('Defensivamente sólido: '+safe+' de 18 tipos no golpean súper eficaz a nadie del equipo.');
+  // --- ataque ---
+  const atk=[];S.forEach(s=>(s.mv||[]).forEach(id=>{const m=MV[id];if(m&&m.c!==1)atk.push(m)}));
+  const atkTypes=[...new Set(atk.map(m=>m.t))];
+  if(!atk.length){h+='<section class="dsec"><h3>Cobertura ofensiva</h3><p class="hint">Elige movimientos de ataque para ver la cobertura.</p></section>';if(S.some(s=>!(s.mv||[]).length))warn.push('Faltan movimientos por elegir.')}
+  else{const cov=D.types.map(t=>{let b=-1;for(const a of atkTypes)b=Math.max(b,mult(a,[t.id]));return {t,b}});
+    const se=cov.filter(c=>c.b>1).length;
+    h+='<section class="dsec"><h3>Cobertura ofensiva</h3><p class="hint" style="margin-bottom:8px">Mejor efectividad de vuestros ataques contra cada tipo. Súper eficaz contra '+se+' de 18.</p><div class="cov">'+
+      cov.map(c=>'<span class="c'+(c.b>1?'2':c.b===1?'1':c.b===0?'0':'h')+'"><i style="--tc:'+TC[c.t.key]+'">'+esc(c.t.name)+'</i><b>'+MTX(c.b)+'</b></span>').join('')+'</div>'+
+      '<p class="hint" style="margin-top:8px">Tipos de ataque: '+atkTypes.map(pill).join(' ')+'</p></section>';
+    const none=cov.filter(c=>c.b<1),neu=cov.filter(c=>c.b===1);
+    if(none.length)warn.push('Ningún ataque hace al menos daño normal a <b>'+none.map(c=>esc(c.t.name)).join(', ')+'</b>.');
+    if(neu.length)warn.push('Sin ataques súper eficaces contra '+neu.map(c=>esc(c.t.name)).join(', ')+'.');
+    if(se>=15)good.push('Gran cobertura ofensiva: súper eficaz contra '+se+' tipos.');
+    const ph=atk.filter(m=>m.c===2).length,sp=atk.filter(m=>m.c===3).length;
+    if(atk.length>=4&&(ph===0||sp===0))warn.push('Todo el daño es '+(ph?'físico':'especial')+': un buen muro '+(ph?'físico':'especial')+' puede pararos.');
+    else if(atk.length>=4)good.push('Daño repartido: '+ph+' ataques físicos y '+sp+' especiales.');
+    if(!atk.some(PRIO_OK))warn.push('No hay ataques con prioridad (tipo Ataque Rápido o Puño Bala) para rematar a rivales rápidos.');
+  }
+  // --- estadísticas medias ---
+  const avg=[0,1,2,3,4,5].map(i=>Math.round(S.reduce((a,s)=>a+PK[s.id].s[i],0)/S.length));const tot=avg.reduce((a,b)=>a+b,0);
+  h+='<section class="dsec"><h3>Estadísticas medias</h3><div class="bars">'+avg.map((v,i)=>'<div class="bar"><span class="lab">'+STATL[i]+'</span><span class="v">'+v+'</span><span class="t"><i style="width:'+Math.min(100,v/160*100)+'%;--bc:'+STATC[i]+'"></i></span></div>').join('')+
+    '<div class="bar"><span class="lab">Total</span><span class="v">'+tot+'</span><span></span></div></div></section>';
+  // --- roles ---
+  const role=s=>{const p=PK[s.id],[hp,at,df,sa,sd,sp]=p.s,R=[];
+    const mv=(s.mv||[]).map(id=>MV[id]).filter(Boolean),ph=mv.filter(m=>m.c===2).length,spc=mv.filter(m=>m.c===3).length;
+    let kind=ph||spc?(ph&&spc?(Math.abs(at-sa)<20?'mixto':at>sa?'físico':'especial'):ph?'físico':'especial'):(Math.abs(at-sa)<15?'mixto':at>sa?'físico':'especial');
+    const mx=Math.max(at,sa)*.9,pt=(hp+df)/2>=95&&(hp+df)/2>=mx,st=(hp+sd)/2>=95&&(hp+sd)/2>=mx;
+    if(pt&&st)R.push(['Muro','tank']);else{if(pt)R.push(['Tanque físico','tank']);if(st)R.push(['Tanque especial','tank'])}
+    if(Math.max(at,sa)>=100||!R.length)R.push(['Atacante '+kind,'atk']);
+    if(sp>=100)R.push(['Rápido','fast']);else if(sp<=50)R.push(['Lento','slow']);
+    if(mv.some(m=>m.c===1))R.push(['Apoyo','sup']);
+    return R};
+  const roles=S.map(s=>[s,role(s)]);
+  h+='<section class="dsec"><h3>Roles</h3>'+roles.map(([s,R])=>{const p=PK[s.id];return '<div class="rl"><span class="spr">'+imgTag(p.id)+'</span><b>'+esc(p.name)+'</b><span class="rp">'+R.map(([n,c])=>'<i class="'+c+'">'+n+'</i>').join('')+'</span></div>'}).join('')+'</section>';
+  const tanks=roles.filter(([,R])=>R.some(r=>r[1]==='tank')).length,fast=roles.filter(([,R])=>R.some(r=>r[1]==='fast')).length;
+  if(!tanks)warn.push('No hay ningún tanque: el equipo aguanta poco los golpes y depende de atacar primero.');else good.push(tanks+(tanks>1?' tanques':' tanque')+' para aguantar golpes.');
+  if(!fast&&avg[5]<80)warn.push('Equipo lento (velocidad media '+avg[5]+'): muchos rivales atacarán primero. Valora Espacio Raro o algún Pokémon rápido.');
+  else if(fast>=2)good.push(fast+' Pokémon rápidos (velocidad 100 o más).');
+  if(S.length<6)warn.push(S.length===5?'Queda 1 hueco libre en el equipo.':'Quedan '+(6-S.length)+' huecos libres en el equipo.');
+  const tc={};S.forEach(s=>PK[s.id].t.forEach(t=>tc[t]=(tc[t]||0)+1));for(const t in tc)if(tc[t]>=3)warn.push('Hay '+tc[t]+' Pokémon de tipo '+esc(TY[t].name)+': comparten debilidades.');
+  h='<section class="dsec"><h3>Resumen</h3>'+(warn.length?'<ul class="wl bad">'+warn.map(w=>'<li>'+w+'</li>').join('')+'</ul>':'')+(good.length?'<ul class="wl good">'+good.map(w=>'<li>'+w+'</li>').join('')+'</ul>':'')+'</section>'+h;
+  box.innerHTML=h;
+}
+
+/* editor de un hueco */
+const LRN={};
+function learnset(id,cb){if(LRN[id])return cb(LRN[id]);fetch('dex/'+id+'.json').then(r=>r.json()).then(o=>{const L=new Map();
+  (o.lv||[]).forEach(([l,m])=>{if(!L.has(m))L.set(m,l==='T'?'Tutor':l===0?'Evo.':'Nv. '+l)});(o.mt||[]).forEach(([l,m])=>{if(!L.has(m))L.set(m,l||'MT')});(o.eg||[]).forEach(([m])=>{if(!L.has(m))L.set(m,'Huevo')});
+  LRN[id]=L;cb(L)}).catch(()=>cb(null))}
+function renderEditor(){
+  const s=team().m[tSlot];const box=$('#te-body');if(!s){return}
+  const p=PK[s.id];$('#tedit').style.setProperty('--tc',TC[TY[p.t[0]].key]);$('#te-title').textContent=p.name;
+  const it=s.item&&ITM(s.item);
+  box.innerHTML='<div class="wrap"><div class="tetop"><span class="spr">'+imgTag(p.id)+'</span><div><div class="dname">'+esc(p.name)+'</div><div class="pills">'+p.t.map(pill).join('')+'</div></div><button type="button" class="tbtn2" data-a="mon">Cambiar</button></div>'+
+    sec('Habilidad','<div class="abs">'+p.ab.map(([n,hd],i)=>'<button type="button" data-a="ab" data-i="'+i+'" aria-pressed="'+((s.ab||0)===i)+'">'+esc(n)+(hd?' <em>(oculta)</em>':'')+'</button>').join('')+'</div>')+
+    sec('Objeto','<div class="pickrow"><button type="button" class="pk" data-a="item">'+(it?'<img alt="" src="'+ISPR(it[2])+'" onerror="this.remove()"><span><b>'+esc(it[1])+'</b><small>'+esc(it[4])+'</small></span>':'<span>Sin objeto · toca para elegir</span>')+'</button>'+(s.item?'<button type="button" class="x" data-a="noitem" aria-label="Quitar objeto">×</button>':'')+'</div>')+
+    sec('Naturaleza','<select id="te-nat" class="sel"><option value="">Sin elegir</option>'+D.natures.slice().sort((a,b)=>a.name.localeCompare(b.name,'es')).map(n=>'<option value="'+n.id+'"'+(s.nat===n.id?' selected':'')+'>'+esc(natTxt(n))+'</option>').join('')+'</select>')+
+    sec('Movimientos','<div class="mtab">'+[0,1,2,3].map(k=>{const m=s.mv&&MV[s.mv[k]];return '<div class="pickrow mv"><button type="button" class="pk" data-a="mv" data-k="'+k+'">'+(m?'<span class="mvn"><b>'+esc(m.name)+'</b>'+mvPill(m.t)+catIco(m.c)+'<span class="mp">'+(m.p||'—')+'</span></span>':'<span>+ Elegir movimiento '+(k+1)+'</span>')+'</button>'+(m?'<button type="button" class="x" data-a="nomv" data-k="'+k+'" aria-label="Quitar movimiento">×</button>':'')+'</div>'}).join('')+'</div>')+
+    sec('Estadísticas base','<div class="bars">'+p.s.map((v,i)=>{const nm=i?natMod(s,i):0;return '<div class="bar"><span class="lab"'+(nm?' style="color:'+(nm>0?'var(--x05)':'var(--x4)')+'"':'')+'>'+STATL[i]+(nm>0?' ▲':nm<0?' ▼':'')+'</span><span class="v">'+v+'</span><span class="t"><i style="width:'+Math.min(100,v/255*100)+'%;--bc:'+STATC[i]+'"></i></span></div>'}).join('')+'<div class="bar"><span class="lab">Total</span><span class="v">'+p.tot+'</span><span></span></div></div>')+
+    '<div class="tefoot"><button type="button" class="tbtn2" data-a="dex">Ver ficha Pokédex</button><button type="button" class="tbtn2 danger" data-a="del">Quitar del equipo</button></div></div>';
+  $('#te-nat').addEventListener('change',e=>{s.nat=+e.target.value||null;saveT();renderEditor();renderTeams()});
+}
+function openEditor(i){tSlot=i;ensurePK();loadItems(()=>{if(OV.length&&!$('#tedit').hidden)renderEditor()});
+  if(!team().m[i]){pickMon(true);return}
+  renderEditor();ovOpen($('#tedit'));$('#te-body').scrollTop=0}
+
+/* selector genérico */
+let pickCfg=null;
+function openPick(title,cfg){pickCfg=cfg;$('#tp-title').textContent=title;$('#tp-q').value='';$('#tp-q').placeholder=cfg.ph||'Buscar…';renderPick();ovOpen($('#tpick'),()=>{const f=cfg.afterClose;cfg.afterClose=null;if(f)f()});$('#tp-list').scrollTop=0;setTimeout(()=>$('#tp-q').focus(),60)}
+function renderPick(){const q=norm($('#tp-q').value.trim());$('#tp-list').innerHTML=pickCfg.render(q)}
+$('#tp-q').addEventListener('input',()=>{clearTimeout(pickCfg._t);pickCfg._t=setTimeout(renderPick,120)});
+$('#tp-list').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!pickCfg)return;pickCfg.pick(b.dataset.v);history.back()});
+$('#tp-back').addEventListener('click',()=>history.back());
+function pickMon(thenEdit){
+  openPick('Elige un Pokémon',{ph:'Nombre o número',render:q=>{const num=/^\d+$/.test(q)?+q:0;
+    const L=D.pokemon.filter(p=>!q||(num?p.n===num:norm(p.name).includes(q))).slice(0,q?200:60);
+    return L.map(p=>'<button type="button" class="sr" data-v="'+p.id+'"><span class="spr">'+imgTag(p.id)+'</span><span class="st"><b>'+esc(p.name)+'</b><span>#'+String(p.n).padStart(4,'0')+' '+p.t.map(pill).join(' ')+'</span></span></button>').join('')+(q?'':'<p class="hint pad">Escribe para buscar entre todos los Pokémon.</p>')},
+    pick:v=>{const T=team(),old=T.m[tSlot];const same=old&&old.id===+v;T.m[tSlot]=same?old:{id:+v,ab:0,item:old?old.item:null,nat:old?old.nat:null,mv:[]};saveT();renderTeams();
+      if(thenEdit)pickCfg.afterClose=()=>{renderEditor();ovOpen($('#tedit'));$('#te-body').scrollTop=0};else renderEditor()}});
+}
+function pickItem(){
+  loadItems(()=>{if(pickCfg&&pickCfg.items&&!$('#tpick').hidden)renderPick()});
+  openPick('Elige un objeto',{items:1,ph:'Nombre del objeto',render:q=>{if(!IT)return '<p class="hint pad">Cargando objetos…</p>';
+    const L=IT.items.filter(i=>[1,2,5,7].includes(i[3])&&(!q||norm(i[1]).includes(q))).slice(0,q?200:80);
+    return L.map(i=>'<button type="button" class="sr" data-v="'+i[0]+'"><span class="ico"><img loading="lazy" alt="" src="'+ISPR(i[2])+'" onerror="this.remove()"></span><span class="st"><b>'+esc(i[1])+'</b><span class="sd2">'+esc(i[4])+'</span></span></button>').join('')},
+    pick:v=>{team().m[tSlot].item=+v;saveT();renderEditor();renderTeams()}});
+}
+function pickMove(k){const s=team().m[tSlot];
+  openPick('Movimiento '+(k+1),{ph:'Nombre del movimiento',render:q=>{const L=LRN[s.id];if(L===undefined)return '<p class="hint pad">Cargando movimientos…</p>';
+    const ids=L?[...L.keys()]:D.moves.map(m=>m.id);
+    const list=ids.map(id=>MV[id]).filter(m=>m&&(!q||norm(m.name).includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+    return (L?'':'<p class="hint">No hay datos de lo que aprende; se muestran todos los movimientos.</p>')+'<div class="mtab">'+list.map(m=>'<button type="button" class="mrow" data-v="'+m.id+'"><span class="ml">'+esc(L?L.get(m.id):'')+'</span><span class="mn">'+esc(m.name)+'</span>'+mvPill(m.t)+catIco(m.c)+'<span class="mp">'+(m.p||'—')+'</span><span class="ma">'+(m.a||'—')+'</span></button>').join('')+'</div>'},
+    pick:v=>{s.mv=s.mv||[];s.mv[k]=+v;s.mv=s.mv.filter((x,i,a)=>x&&a.indexOf(x)===i);saveT();renderEditor();renderTeams()}});
+  if(LRN[s.id]===undefined)learnset(s.id,L=>{LRN[s.id]=L;if(!$('#tpick').hidden)renderPick()});
+}
+$('#te-back').addEventListener('click',()=>history.back());
+$('#te-body').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=team().m[tSlot],a=b.dataset.a;
+  if(a==='mon')pickMon(false);
+  else if(a==='ab'){s.ab=+b.dataset.i;saveT();renderEditor();renderTeams()}
+  else if(a==='item')pickItem();
+  else if(a==='noitem'){s.item=null;saveT();renderEditor();renderTeams()}
+  else if(a==='mv')pickMove(+b.dataset.k);
+  else if(a==='nomv'){s.mv.splice(+b.dataset.k,1);saveT();renderEditor();renderTeams()}
+  else if(a==='dex')openMon(s.id);
+  else if(a==='del'){team().m[tSlot]=null;saveT();renderTeams();history.back()}});
+let teamInit=false;
+function initTeams(){if(teamInit)return renderTeams();teamInit=true;ensurePK();
+  loadItems(()=>renderTeams());
+  $('#tm-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.id==='tm-new'){TEAMS.push({name:'Equipo '+(TEAMS.length+1),m:[null,null,null,null,null,null]});tCur=TEAMS.length-1}else tCur=+b.dataset.i;saveT();renderTeams()});
+  $('#tm-name').addEventListener('input',e=>{team().name=e.target.value;saveT();const b=$('#tm-list').children[tCur];if(b)b.textContent=e.target.value||'Equipo'});
+  $('#tm-dup').addEventListener('click',()=>{const c=JSON.parse(JSON.stringify(team()));c.name=(c.name||'Equipo')+' (copia)';TEAMS.push(c);tCur=TEAMS.length-1;saveT();renderTeams()});
+  $('#tm-del').addEventListener('click',()=>{if(!delArm){delArm=true;$('#tm-del').textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delArm=false;$('#tm-del').textContent='Borrar'},3000);return}
+    TEAMS.splice(tCur,1);if(!TEAMS.length)TEAMS.push({name:'Equipo 1',m:[null,null,null,null,null,null]});tCur=Math.max(0,tCur-1);saveT();renderTeams()});
+  $('#tm-slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(b)openEditor(+b.dataset.s)});
+  renderTeams()}
 function closeSheet(){$('#sheet').hidden=true}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.close'))return closeSheet();const en=e.target.closest('.enc');if(en)openMon(+en.dataset.id)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(dexOpen){closeDex();return}closeModal();closeSheet();closeMenu();const v=$('#viewer');if(v.classList.contains('full')){v.classList.remove('full');requestAnimationFrame(fitZ)}}});
@@ -891,7 +1156,7 @@ function initMaps(){
 }
 
 /* ---------- RUTAS ---------- */
-const VIEWS={tipos:'Tabla de tipos',pokemon:'Lista de Pokémon',movimientos:'Movimientos',naturalezas:'Naturalezas',huevos:'Grupos Huevo',mapas:'Mapas'};
+const VIEWS={tipos:'Tabla de tipos',pokemon:'Lista de Pokémon',equipos:'Equipos',movimientos:'Movimientos',naturalezas:'Naturalezas',huevos:'Grupos Huevo',mapas:'Mapas'};
 const done={};
 function route(){
   let v=location.hash.slice(1);if(!VIEWS[v])v=store.get('view','tipos');if(!VIEWS[v])v='tipos';
@@ -901,6 +1166,7 @@ function route(){
   $('#subtitle').textContent=VIEWS[v];
   if(!done[v]){done[v]=1;if(v==='tipos'){buildChart();renderTipos()}if(v==='pokemon')renderPokemon();if(v==='movimientos')renderMoves();if(v==='naturalezas')renderNatures();if(v==='mapas')initMaps()}
   if(v==='huevos')initEggs();
+  if(v==='equipos')initTeams();
   window.scrollTo(0,0);closeMenu();hideDex();
 }
 window.addEventListener('hashchange',route);
