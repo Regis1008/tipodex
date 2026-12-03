@@ -237,9 +237,11 @@ body.dexon{overflow:hidden}
 .dgen{color:var(--muted);margin-top:8px;font-size:14.5px}
 .dhw{display:flex;gap:18px;margin-top:10px;font-size:15px;font-weight:600}
 .dhw span{display:block;color:var(--muted);font-size:12px;font-weight:500}
-.dart{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 22%,transparent) 0 58%,transparent 60%)}
+.dart{border:0;padding:0;cursor:pointer;position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 22%,transparent) 0 58%,transparent 60%)}
 .dart img{width:100%;height:100%;object-fit:contain}
 .dart img.px{image-rendering:pixelated}
+.dart .shb{position:absolute;right:4px;bottom:4px;font:600 11.5px/1 var(--body);padding:4px 7px;border-radius:999px;background:var(--surface);color:var(--muted);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.dart[aria-pressed="true"] .shb{background:#e8b400;color:#fff}
 table.stt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px;background:var(--surface);border-radius:8px;overflow:hidden;font-variant-numeric:tabular-nums}
 .stt th{font:700 10.5px/1 var(--body);letter-spacing:.02em;padding:8px 0 6px;color:#fff;background:var(--bc,#555);text-shadow:0 1px 1px rgba(0,0,0,.35)}
 .stt td{text-align:center;font-size:16px;font-weight:600;padding:8px 0 10px;position:relative}
@@ -561,6 +563,9 @@ function bindP(){
 }
 /* ---------- FICHA POKÉDEX (pantalla completa) ---------- */
 const ART=id=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+id+'.png';
+window.artErr=img=>{const b=img.closest('.dart'),id=b.dataset.id,sh=b.getAttribute('aria-pressed')==='true';
+  const fb='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/'+(sh?'shiny/':'')+id+'.png';
+  if(img.src!==fb){img.src=fb;img.classList.add('px')}else img.onerror=null};
 const DEXT=['Descripción','Evoluciones','Aprende','MT/DT/MO','Mov. huevo'];
 const STATH=['PS','ATQ','DEF','A.ESP','D.ESP','VEL'];
 let MV=null,PK=null,dexId=0,dexTab=0,dexOpen=false,dexReq=0;
@@ -585,7 +590,7 @@ function renderDesc(p,o){
   let h='<div class="dtop"><div class="dinfo"><div class="dnum">#'+String(p.n).padStart(4,'0')+'</div><div class="dname">'+esc(p.name)+'</div><div class="pills">'+p.t.map(pill).join('')+'</div>'+
     (o&&o.g?'<div class="dgen">'+esc(o.g)+'</div>':'')+
     '<div class="dhw"><div><span>Altura</span>'+(p.h/10).toLocaleString('es')+' m</div><div><span>Peso</span>'+(p.w/10).toLocaleString('es')+' kg</div></div></div>'+
-    '<div class="dart"><img alt="'+esc(p.name)+'" src="'+ART(p.id)+'" onerror="this.onerror=null;this.src=\''+SPR(p.id)+'\';this.classList.add(\'px\')"></div></div>';
+    '<button type="button" class="dart" data-id="'+p.id+'" aria-pressed="false" title="Toca para ver la versión shiny"><img alt="'+esc(p.name)+'" src="'+ART(p.id)+'" onerror="artErr(this)"><span class="shb">✦ Shiny</span></button></div>';
   h+='<table class="stt"><thead><tr>'+STATH.map((s,i)=>'<th style="--bc:'+STATC[i]+'">'+s+'</th>').join('')+'<th>TOTAL</th></tr></thead><tbody><tr>'+p.s.map((v,i)=>'<td>'+v+'<i style="--w:'+Math.min(100,v/200*100)+'%;--bc:'+STATC[i]+'"></i></td>').join('')+'<td><b>'+p.tot+'</b></td></tr></tbody></table>';
   if(o&&o.f)h+='<p class="flav">'+esc(o.f)+(o.fv?'<small>Pokémon '+esc(o.fv)+'</small>':'')+'</p>';
   const ab=o?o.ab:p.ab.map(([n,hd])=>[n,hd,'']);
@@ -668,6 +673,8 @@ window.addEventListener('resize',()=>{if(dexOpen)setTab(dexTab,false)});
 $('#dexback').addEventListener('click',closeDex);
 $('#dex').addEventListener('click',e=>{
   const mr=e.target.closest('.mrow:not(.mh)');if(mr){const d=mr.querySelector('.md');d.hidden=!d.hidden;return}
+  const art=e.target.closest('.dart');if(art){const sh=art.getAttribute('aria-pressed')!=='true';art.setAttribute('aria-pressed',sh);const im=art.querySelector('img');im.classList.remove('px');
+    im.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+(sh?'shiny/':'')+art.dataset.id+'.png';return}
   const pb=e.target.closest('.parbtn');if(pb){const l=pb.nextElementSibling;l.hidden=!l.hidden;pb.textContent=pb.textContent.replace(/^» (Mostrar|Ocultar)/,(_,w)=>'» '+(w==='Mostrar'?'Ocultar':'Mostrar'));return}
   const ev=e.target.closest('.evc,.pmon');if(ev&&+ev.dataset.id!==dexId){openMon(+ev.dataset.id);return}
 });
