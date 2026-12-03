@@ -219,7 +219,7 @@ const store={get(k,d){try{const v=localStorage.getItem('tipodex.'+k);return v==n
 let D,TY={},CH;
 
 function pill(tid){const t=TY[tid];return '<span class="pill" style="--tc:'+TC[t.key]+'">'+esc(t.name)+'</span>'}
-function imgTag(id){return '<img loading="lazy" decoding="async" alt="" src="'+SPR(id)+'" onload="var p=this.parentNode.querySelector('.ph');if(p)p.remove()" onerror="this.remove()">'}
+function imgTag(id){return '<img loading="lazy" decoding="async" alt="" src="'+SPR(id)+'" onload="var p=this.previousSibling;if(p)p.remove()" onerror="this.remove()">'}
 
 /* multiplicador de ataque atk sobre defensor con tipos defs */
 function mult(atk,defs){let m=1;for(const d of defs){m*=CH[atk-1][d-1]/2}return m}
