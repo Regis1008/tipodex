@@ -1,0 +1,4 @@
+build/
+Tipodex.apk
+*.keystore
+*.idsig
